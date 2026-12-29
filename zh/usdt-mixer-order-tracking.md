@@ -14,7 +14,7 @@
 
 之后要回来看，打开[查单台](https://xuanxi.app/cn/order-search)，粘贴准确的洗单号。从开单页复制，别凭记忆手打。
 
-![旋洗查单台：空白的洗单号输入框和查单按钮，没有任何订单数据。](../assets/order-search.png)
+![旋洗查单台：空白的洗单号输入框和查单按钮，没有任何订单数据。](../assets/zh/order-search.png)
 
 ## 等待时，洗单页显示什么
 

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc">
+  <title id="title">旋洗订单流程：先锁路线和金额，开单后才出现一次性入金信息</title>
+  <desc id="desc">旋洗订单的五个阶段：锁路线、一次性入金信息、命中入金、出款循环、干净出款。洗单号贯穿各阶段，作为追踪钥匙。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-title { font: 700 25px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .t-sub { font: 400 14.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .hdr { font: 700 14px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; }
+      .row { font: 400 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .rowb { font: 600 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .note { font: 400 12px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .bar { font: 600 14.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #1a2e05; }
+      .bar2 { font: 400 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #365314; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="470" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="50" class="t-title">一笔旋洗订单：钱动之前锁死什么</text>
+  <text x="36" y="76" class="t-sub">路线和金额先定死。一次性入金信息只在开单后出现，此后订单里的任何东西都不再改。</text>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="32" y="102" width="196" height="34" rx="12" fill="#ecfccb"/>
+  <rect x="32" y="124" width="196" height="12" fill="#ecfccb"/>
+  <text x="46" y="124" class="hdr" fill="#365314">1 · 锁路线</text>
+  <text x="46" y="162" class="rowb">币种：USDT / USDC</text>
+  <text x="46" y="190" class="row">入金网络</text>
+  <text x="46" y="218" class="row">干净出款路线</text>
+  <text x="46" y="246" class="row">金额</text>
+  <text x="46" y="274" class="row">收款钱包</text>
+  <text x="46" y="302" class="row">洗法：闪洗、稳洗、</text>
+  <text x="46" y="319" class="row">或深度匿踪</text>
+  <line x1="228" y1="213" x2="252" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="256" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="256" y="102" width="196" height="34" rx="12" fill="#dbeafe"/>
+  <rect x="256" y="124" width="196" height="12" fill="#dbeafe"/>
+  <text x="270" y="124" class="hdr" fill="#1e40af">2 · 一次性信息</text>
+  <text x="270" y="162" class="rowb">一次性入金地址</text>
+  <text x="270" y="190" class="rowb">准确金额</text>
+  <text x="270" y="218" class="rowb">付款窗口</text>
+  <text x="270" y="252" class="note">开单后发出。</text>
+  <text x="270" y="270" class="note">永不复用。</text>
+  <line x1="452" y1="213" x2="476" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="480" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="480" y="102" width="196" height="34" rx="12" fill="#e2e8f0"/>
+  <rect x="480" y="124" width="196" height="12" fill="#e2e8f0"/>
+  <text x="494" y="124" class="hdr" fill="#334155">3 · 命中入金</text>
+  <text x="494" y="162" class="row">监听按准确金额</text>
+  <text x="494" y="179" class="row">对上入金</text>
+  <text x="494" y="209" class="row">确认数累计</text>
+  <text x="494" y="239" class="rowb">状态：已命中</text>
+  <line x1="676" y1="213" x2="700" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <rect x="704" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="704" y="102" width="196" height="34" rx="12" fill="#fef3c7"/>
+  <rect x="704" y="124" width="196" height="12" fill="#fef3c7"/>
+  <text x="718" y="124" class="hdr" fill="#92400e">4 · 出款循环</text>
+  <text x="718" y="162" class="row">自动执行</text>
+  <text x="718" y="190" class="row">洗法带定时出款时</text>
+  <text x="718" y="207" class="row">拆成多段出款</text>
+  <text x="718" y="237" class="rowb">状态：清洗中</text>
+  <line x1="900" y1="213" x2="924" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5 -->
+  <rect x="928" y="102" width="160" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="928" y="102" width="160" height="34" rx="12" fill="#ecfccb"/>
+  <rect x="928" y="124" width="160" height="12" fill="#ecfccb"/>
+  <text x="942" y="124" class="hdr" fill="#365314">5 · 干净出款</text>
+  <text x="942" y="162" class="row">出款交易在</text>
+  <text x="942" y="179" class="row">浏览器上</text>
+  <text x="942" y="209" class="row">锁定出款</text>
+  <text x="942" y="226" class="row">钱包</text>
+  <text x="942" y="256" class="rowb">状态：已出款</text>
+
+  <!-- Order ID bar -->
+  <rect x="32" y="348" width="1056" height="88" rx="12" fill="#ecfccb" stroke="#84cc16" stroke-width="1.5"/>
+  <text x="52" y="378" class="bar">洗单号：追踪钥匙</text>
+  <text x="52" y="400" class="bar2">由你保管；打开洗单页和状态时间线：等入金 → 已命中 → 清洗中 → 已出款。</text>
+  <text x="52" y="420" class="bar2">免账号、免邮箱、免密码。开单后，路线、钱包、金额和洗法保持锁定。</text>
+  <g stroke="#65a30d" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="130" y1="324" x2="130" y2="348"/>
+    <line x1="354" y1="324" x2="354" y2="348"/>
+    <line x1="578" y1="324" x2="578" y2="348"/>
+    <line x1="802" y1="324" x2="802" y2="348"/>
+    <line x1="1008" y1="324" x2="1008" y2="348"/>
+  </g>
+</svg>

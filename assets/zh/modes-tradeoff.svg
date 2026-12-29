@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+  <title id="title">旋洗三种洗法在一条时间线上的对比：闪洗最快、单笔出款；稳洗跨 1 到 3 小时；深度匿踪跨 6 到 24 小时并分段出款</title>
+  <desc id="desc">洗法时间条形图：闪洗最短；稳洗是一到三小时；深度匿踪是六到二十四小时，出款分成几段。条形仅示意，估算以订单表单为准。</desc>
+  <defs>
+    <style>
+      .t-title { font: 700 25px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .t-sub { font: 400 14.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .mname { font: 700 17px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .mtiming { font: 600 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .barl { font: 600 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .note { font: 400 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .noteb { font: 700 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .partsl { font: 600 12px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #92400e; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="430" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="48" class="t-title">等待换来什么：旋洗三种洗法在同一条时间线上</text>
+  <text x="36" y="74" class="t-sub">时间取自 2026 年 12 月 28 日开单表单。实际到账取决于路线和网络。</text>
+
+  <!-- Flash -->
+  <text x="36" y="128" class="mname">闪洗</text>
+  <text x="36" y="148" class="mtiming">最快</text>
+  <rect x="280" y="112" width="96" height="32" rx="7" fill="#84cc16"/>
+  <text x="392" y="133" class="barl">单笔干净出款 · 实时估算出款</text>
+  <text x="700" y="133" class="mtiming">要换出款路线或币种</text>
+
+  <!-- Balanced -->
+  <text x="36" y="206" class="mname">稳洗</text>
+  <text x="36" y="226" class="mtiming">1-3 小时</text>
+  <rect x="280" y="190" width="300" height="32" rx="7" fill="#3b82f6"/>
+  <text x="596" y="211" class="barl">受控的分离档位</text>
+
+  <!-- Undetectable -->
+  <text x="36" y="284" class="mname">深度匿踪</text>
+  <text x="36" y="304" class="mtiming">6-24 小时</text>
+  <text x="280" y="278" class="partsl">洗法定时出款时的分段</text>
+  <rect x="280" y="286" width="86" height="32" rx="7" fill="#f59e0b"/>
+  <rect x="378" y="286" width="86" height="32" rx="7" fill="#f59e0b"/>
+  <rect x="476" y="286" width="110" height="32" rx="7" fill="#f59e0b"/>
+  <rect x="598" y="286" width="322" height="32" rx="7" fill="#f59e0b"/>
+  <text x="612" y="307" class="barl" font-size="13">多段延迟流程 · 节奏写在洗单页</text>
+
+  <!-- Timeline rule -->
+  <line x1="280" y1="336" x2="1000" y2="336" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="280" y1="330" x2="280" y2="342" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="1000" y1="330" x2="1000" y2="342" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="280" y="356" class="mtiming">检测到入金</text>
+  <text x="932" y="356" class="mtiming">更长等待</text>
+
+  <rect x="32" y="372" width="1056" height="42" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="50" y="398" class="noteb">等待买到的：</text>
+  <text x="182" y="398" class="note">时间分离；最慢一档的出款还能分成几段。条形仅示意，估算以表单对你这一单的报价为准。</text>
+</svg>

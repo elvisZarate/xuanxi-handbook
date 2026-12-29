@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
+  <title id="title">混币之后账本记下什么：公开的入金记录和公开的出款记录，中间没有公开转账连线</title>
+  <desc id="desc">左：从发送钱包到一次性入金地址的入金记录。中：服务侧的锁定路线、选好的等待与可选的分段出款，没有公开转账连线。右：从服务来源到收款钱包的出款记录。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-title { font: 700 25px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .t-sub { font: 400 14.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .hdr { font: 700 14px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; }
+      .box { font: 600 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl { font: 400 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .mid { font: 600 13px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #1e3a8a; }
+      .midn { font: 400 12.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .band { font: 400 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #78350f; }
+      .bandb { font: 700 13.5px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #78350f; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="48" class="t-title">混币之后，账本上会记下什么</text>
+  <text x="36" y="74" class="t-sub">两笔公开转账，中间没有一条公开连线。链上依然公开，直接相连的那条边没有。</text>
+
+  <!-- Deposit record -->
+  <rect x="32" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="128" class="hdr" fill="#365314">入金记录 · 公开</text>
+  <rect x="48" y="148" width="120" height="44" rx="8" fill="#ecfccb" stroke="#84cc16" stroke-width="1.2"/>
+  <text x="76" y="175" class="box">发送钱包</text>
+  <line x1="172" y1="170" x2="204" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="178" y="146" class="lbl" font-size="11">入金</text>
+  <rect x="212" y="148" width="134" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="228" y="166" class="box">一次性</text>
+  <text x="228" y="182" class="box">入金地址</text>
+  <text x="48" y="222" class="lbl">链上可见：发送方、接收方、金额、时间。</text>
+  <text x="48" y="238" class="lbl">这个地址只属于这一单。</text>
+
+  <!-- Service side -->
+  <rect x="394" y="102" width="332" height="146" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="410" y="128" class="hdr" fill="#1e40af">服务侧 · 不是公开转账</text>
+  <text x="410" y="156" class="mid">锁死的路线和选好的等待</text>
+  <text x="410" y="180" class="mid">洗法定时出款时拆成多段</text>
+  <text x="410" y="204" class="midn">没有交易从入金地址</text>
+  <text x="410" y="220" class="midn">到收款钱包。</text>
+  <text x="410" y="240" class="lbl">下面两条记录永远不会被公开连起来。</text>
+
+  <!-- Payout record -->
+  <rect x="758" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="774" y="128" class="hdr" fill="#365314">出款记录 · 公开</text>
+  <rect x="774" y="148" width="120" height="44" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="802" y="175" class="box">服务来源</text>
+  <line x1="898" y1="170" x2="930" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="906" y="146" class="lbl" font-size="11">出款</text>
+  <rect x="938" y="148" width="134" height="44" rx="8" fill="#ecfccb" stroke="#84cc16" stroke-width="1.2"/>
+  <text x="954" y="166" class="box">你的新</text>
+  <text x="954" y="182" class="box">收款钱包</text>
+  <text x="774" y="222" class="lbl">链上可见：发送方、接收方、金额、时间。</text>
+  <text x="774" y="238" class="lbl">按洗法常被拆成多段。</text>
+
+  <!-- Bottom band -->
+  <rect x="32" y="272" width="1056" height="104" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="52" y="300" class="bandb">账本仍会显示：入金、出款、它们的金额和时间，以及地址有没有被复用。</text>
+  <text x="52" y="324" class="band">账本不会显示：一笔从入金地址通往收款钱包的交易。</text>
+  <text x="52" y="348" class="band">分析人员仍会按金额、时间和钱包行为打分。可以猜，但猜不是映射。</text>
+</svg>
