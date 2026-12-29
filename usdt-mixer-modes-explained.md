@@ -21,10 +21,10 @@ Network confirmations run their own clock, separate from the mode. Most USDT tra
 A few details sit behind the table:
 
 - **Flash needs a different payout route or asset.** The fastest profile is built for moving across routes, not for returning the same asset on the same network. A same-route order is expected to use Balanced or Undetectable, and the form will not offer Flash where the fast route is unavailable.
-- **Balanced is the default.** It is faster than the deepest mode and heavier than a plain swap, and the site positions it as the everyday profile.
+- **Balanced is the site's named default route.** The service copy calls it the default clean route, and it is faster than the deepest mode and heavier than a plain swap. The form itself opens on Flash whenever Flash is available and falls back to Balanced when it is not.
 - **Undetectable is the longest.** Six to twenty-four hours is the timeline shown in the form, and the mode is described as a multi-part delayed flow. When the selected mode uses scheduled output, the order page shows the payout schedule and how many parts the payout has.
 
-Timing is a property of the route as much as of the mode. A slow chain, congestion, or a large amount can move the actual arrival inside the window. That figure belongs to your order; it is not a universal constant.
+Timing is a property of the route as much as of the mode. A slow chain, congestion, or a large amount can move the actual arrival inside the window. The form prints the band for each mode (Fastest, 1-3 hours, 6-24 hours); it is not a per-order promise.
 
 ![Diagram: three mode timelines from deposit to payout. Flash is shortest with a single payout; Balanced spans one to three hours; Undetectable spans six to twenty-four hours with a split payout shown in several parts.](assets/modes-tradeoff.svg)
 
@@ -36,7 +36,7 @@ A longer mode changes three visible things.
 
 **A scheduled, split payout.** In the slowest mode the payout arrives on a schedule and can be split into several parts. A reader of the chain then has to link several outgoing transfers to one deposit instead of one, which is a much weaker pattern.
 
-**A different fee and limit profile.** Modes carry their own privacy charge and minimums, and those numbers are quoted per route on the review screen. They are not printed here because they change; the form's total deduction line is the number that counts for your order.
+**A different fee and limit profile.** Modes carry their own privacy charge and minimum; under Flash the limits and the quote come live from the fast route. The review screen shows the numbers for the route you picked, and they are not printed here because they change; the total fees line is the number that counts for your order.
 
 What the wait does not buy is invisibility. The deposit is still on the chain, the payout is still on the chain, and the issuer can still freeze an address on its list. A longer mode makes a link harder to draw. It does not erase the two ends.
 
@@ -52,7 +52,7 @@ One rule survives every choice: the mode locks at launch. You cannot lengthen a 
 
 ## "Instant" is a marketing word, not a mode
 
-Search for a fast mixer and you will meet pages that promise instant mixing. Read them as fastest available profile, not zero seconds. A deposit has to confirm on its network, the service has to detect it, and the payout has to confirm on its own chain, which is at least two network confirmations before any mode logic starts. What Flash adds is a live receive estimate and the shortest separation the service offers, with a different payout route or asset underneath. That is a real speed advantage. It is not an instant one.
+Search for a fast mixer and you will meet pages that promise instant mixing. Read them as fastest available profile, not zero seconds. A deposit has to confirm on its network, the service has to detect it, and the payout has to confirm on its own chain. That clock runs before any wait a mode adds. What Flash adds is a live receive estimate and the shortest separation the service offers, with a different payout route or asset underneath. That is a real speed advantage. It is not an instant one.
 
 ## Where Xuanxi fits
 
@@ -68,4 +68,4 @@ Pick a mode by how much time you can trade for separation, not by which label so
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): what the hard rules say when a deposit goes wrong.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): how split payouts appear on the order page.
 
-A Xuanxi team note, reviewed December 28, 2026. Findings in this article were checked that day against US English search results from Google, Bing, and Kagi.
+Maintained by the Xuanxi team; last checked December 29, 2026.

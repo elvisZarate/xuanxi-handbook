@@ -41,20 +41,20 @@ The USDC-specific checks are short. Run them in this order, because each one ass
 2. **Match the payout wallet to the payout network.** Fresh address, correct chain, your own wallet. Do not reuse a payout address across orders or across services.
 3. **Read the route list, not the marketing copy.** Only routes the form offers can run. The list is the authoritative availability statement.
 4. **Check the one-time deposit address and the exact amount.** On Xuanxi every order carries its own deposit address, a specific figure to transfer, and an expiry window. Do not round the amount and do not send a second transfer to the first address after the window closes.
-5. **Read the itemized fees before sending.** Xuanxi's review shows the exact send amount, the estimated receive, and a total fee line split into four parts: privacy, execution, network, and service charges. A single blended percentage hides the parts that vary by route.
+5. **Read the fee parts before sending.** On Xuanxi the review shows the total fees with their parts: a single flash fee plus route limits under Flash, or, under the slower modes, privacy and network charges, with route added on cross-chain routes. A single blended percentage hides the parts that vary by route.
 6. **Confirm the route is locked and the order is trackable.** After launch, editing is closed: the route, wallet, amount, and mode are frozen, and the order ID resolves to a status page: Awaiting Deposit, Confirmed, Processing, Completed. The payout transaction links to the explorer when it exists.
 
 ## Where Xuanxi fits
 
-Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Timing depends on the selected route and current network conditions, and the form quotes the estimate for your order. The route is locked at launch, and an account is not required: no sign-up, no email, no KYC step.
+Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no sign-up, no email, no KYC step.
 
 On the policy side, the site states a "No logs" commitment and a Tor onion mirror in its footer. Those are the operator's statements about its own systems. What an outside reader can check in one pass is the machinery: a one-time address, an exact amount, a locked route, itemized fees, a status page, and a written hard-rules page that says which mistakes are final. [The service guide](https://xuanxi.app/service) is the compact version of all of it.
 
-The stated boundary is part of the pitch: Xuanxi calls itself software and keeps its promises narrow, selling neither absolute privacy nor a fixed clock nor a legal verdict. On USDC that restraint is the right register. A service claiming your USDC becomes invisible to its issuer is describing something that no such service can deliver.
+No honest service can sell USDC invisibility to its issuer, and none of the mechanics on this page change Circle's controls. A service claiming your USDC becomes invisible to its issuer is describing something that no such service can deliver.
 
 ## The market around USDC mixing
 
-USDC mixing is not a corner case anymore. [Elliptic's report on stablecoin mixing](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million sent directly to smart contract mixers and shielded wallets across February through August 2026, and noted the flow split across assets: Railgun took over $200 million in stablecoins, roughly evenly between USDT and USDC. It also found that a smart contract service which screens deposits mostly saw centrally issued USDC, because screening changes who is willing to deposit.
+USDC mixing is not a corner case anymore. [Elliptic's report on stablecoin mixing](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million sent directly to smart contract mixers and shielded wallets across February through August 2026, and noted the flow split across assets: Railgun took over $200 million in stablecoins, roughly evenly between USDT and USDC. Elliptic also notes that one smart contract service that screens deposits saw mostly centrally issued USDC.
 
 The same data is a warning for readers: stablecoin flows are monitored at the asset level. Exchanges score incoming USDC, and an issuer can freeze an address on its list regardless of which service moved the coins. Mixing USDC changes who can connect the two ends of your own transfer. It does not change who watches USDC.
 
@@ -68,4 +68,4 @@ For USDC, check the token version first, the network second, and the pre-send de
 - [How USDT mixing works](how-usdt-mixing-works.md): what taint analysis reads from a transfer trail.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): statuses and payout proof on the order page.
 
-Prepared and maintained by the Xuanxi team (reviewed December 28, 2026). Checks behind this guide used US English Google, Bing, and Kagi results and same-day page fetches.
+Prepared and maintained by the Xuanxi team; reviewed December 29, 2026.

@@ -25,7 +25,7 @@ Two live blocks matter most during the wait:
 - **Confirmations.** The watcher log shows whether a deposit has been detected and how many network confirmations have arrived. Before detection it sits empty and tells you to keep the page open or search the order ID later.
 - **Status refresh.** The page checks status automatically every ten seconds. You can leave it open on a desktop or close it and come back through the order ID from any device.
 
-When the order enters its payout phase, a payout block appears: the locked payout address, the payout cycle, and, once a transaction exists, the payout transaction with a link to the explorer. If the selected mode uses scheduled output, the schedule and the number of parts appear there as well.
+The clean-wallet block is on the page from launch, with the locked payout address and the no-edits note. If the mode schedules output, the payout cycle and the part count join it there; once a transaction exists, the payout transaction and its explorer link appear too.
 
 ## The status timeline
 
@@ -45,14 +45,14 @@ Two transitions deserve emphasis. Expired is final for that ticket: the one-time
 
 ## How to verify the payout yourself
 
-A payout is proven by a transaction, not by a screenshot. A transfer screen is just pixels; the [transaction hash is the record anyone can open](https://mular.co/blog/crypto-proof-of-payment/). Two things follow from the guides on transaction hashes: a visible hash proves an on-chain transaction exists, and [it does not by itself prove that the transaction paid the right invoice](https://usdpay.me/guides/usdt-transaction-hash).
+A payout is proven by a transaction, not by a screenshot. A transfer screen is just pixels; the transaction hash is the public record anyone can open in the explorer for that chain. And a hash only proves that a transfer exists on-chain: it does not, by itself, prove that the transfer paid the right order. Matching the record to the order is the checklist below.
 
 Verification is therefore a checklist, not a glance:
 
 1. **Open the transaction on the explorer of the payout network.** The order page links to the right one. A hash pasted into the wrong chain's explorer will simply not resolve.
 2. **Check the token.** The payout should be the asset you selected, in its correct form on that network.
 3. **Check the recipient.** The destination on the transaction should equal the locked payout wallet you entered, character for character. After launch the route cannot edit it; your job is to confirm it was right at launch.
-4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the itemized deduction: service, privacy, network, and execution charges.
+4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the deduction the page records: a single service charge line for Flash; a privacy charge, a network charge, and, when the route crosses chains, an execution charge for the slower modes.
 5. **Check the parts.** When the mode pays out in several parts, each part has its own transaction. Sum them and compare the total. The order page shows the part count and the payout cycle.
 6. **Check the status.** Completed on the order page and a confirmed payout transaction should agree. If the transaction is pending on the network, the page reflects that too.
 
@@ -78,4 +78,4 @@ Save the order ID the moment the order appears, verify the payout on the explore
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): why the slow mode pays out in parts.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): what happens when the status turns Expired or FRAUD.
 
-Xuanxi team, reviewed December 28, 2026. The checks behind this guide ran the same day with US English Google, Bing, and Kagi results.
+Reviewed December 29, 2026 by the Xuanxi team.

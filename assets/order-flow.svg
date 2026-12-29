@@ -28,12 +28,12 @@
   <rect x="32" y="124" width="196" height="12" fill="#ecfccb"/>
   <text x="46" y="124" class="hdr" fill="#365314">1 · Route lock</text>
   <text x="46" y="162" class="rowb">Asset: USDT / USDC</text>
-  <text x="46" y="190" class="row">Entry network</text>
-  <text x="46" y="218" class="row">Clean payout route</text>
-  <text x="46" y="246" class="row">Amount</text>
-  <text x="46" y="274" class="row">Payout wallet</text>
-  <text x="46" y="302" class="row">Mode: Flash, Balanced,</text>
-  <text x="46" y="319" class="row">or Undetectable</text>
+  <text x="46" y="187" class="row">Entry network</text>
+  <text x="46" y="212" class="row">Clean payout route</text>
+  <text x="46" y="237" class="row">Mode: Flash, Balanced,</text>
+  <text x="46" y="253" class="row">or Undetectable</text>
+  <text x="46" y="278" class="row">Amount</text>
+  <text x="46" y="304" class="row">Payout wallet</text>
   <line x1="228" y1="213" x2="252" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- Stage 2 -->

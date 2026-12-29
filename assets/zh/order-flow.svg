@@ -28,12 +28,12 @@
   <rect x="32" y="124" width="196" height="12" fill="#ecfccb"/>
   <text x="46" y="124" class="hdr" fill="#365314">1 · 锁路线</text>
   <text x="46" y="162" class="rowb">币种：USDT / USDC</text>
-  <text x="46" y="190" class="row">入金网络</text>
-  <text x="46" y="218" class="row">干净出款路线</text>
-  <text x="46" y="246" class="row">金额</text>
-  <text x="46" y="274" class="row">收款钱包</text>
-  <text x="46" y="302" class="row">洗法：闪洗、稳洗、</text>
-  <text x="46" y="319" class="row">或深度匿踪</text>
+  <text x="46" y="187" class="row">入金网络</text>
+  <text x="46" y="212" class="row">干净出款路线</text>
+  <text x="46" y="237" class="row">洗法：闪洗、稳洗、</text>
+  <text x="46" y="253" class="row">或深度匿踪</text>
+  <text x="46" y="278" class="row">金额</text>
+  <text x="46" y="304" class="row">干净钱包</text>
   <line x1="228" y1="213" x2="252" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- Stage 2 -->

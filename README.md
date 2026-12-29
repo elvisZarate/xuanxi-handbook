@@ -10,7 +10,7 @@ Every USDT or USDC transfer is a public record: sender, recipient, amount. On Et
 
 What a mixer changes is the route between two ends. A deposit and a payout still exist on-chain; what should not exist is a public line that connects them. The hard part is not the idea. It is what happens between your decision and the first transfer, and how much of it you can see before you send.
 
-Xuanxi makes that visible in one place. The order form asks for six decisions, in this sequence: asset, entry network, clean payout route, amount, payout wallet, and mode. The review step shows the exact amount to send, the estimated receive, the itemized fee math, the limits, and the expected time. Only after you launch the order do you get the one-time deposit address, the exact amount to transfer, and the payment window. From that moment the route is locked: no edits after launch.
+Xuanxi makes that visible in one place. The order form asks for six decisions, in this sequence: asset, entry network, clean payout route, mode, amount, payout wallet. The review step then shows the locked route, the exact amount to send, the estimated receive, the total fees, and the mode's timing band. Only after you launch the order do you get the one-time deposit address, the exact amount to transfer, and the payment window. From that moment the route is locked: no edits after launch.
 
 ![Order flow: the route is chosen and locked before the one-time deposit address appears; the order then moves from Awaiting Deposit through Confirmed and Processing to Completed while it stays trackable by order ID.](assets/order-flow.svg)
 
@@ -18,7 +18,7 @@ Xuanxi makes that visible in one place. The order form asks for six decisions, i
 
 Mixer landing pages tend to talk about what happens after the money moves. The useful part is what you can read before it does.
 
-The review block on the form lists the selected route, the amount to send, the estimated receive, and the total fees broken into service charge, privacy charge, network charge, and execution charge. Those numbers depend on the route and the mode, and they are quoted by the form at the moment of the order, not by this article. The limits work the same way: the minimum and maximum belong to the selected mode and route.
+The review block on the form shows the locked route, the amount to send, the estimated receive, and the total fees with their parts. Flash quotes a single flash fee and the route's limits. Balanced and Undetectable break the deduction into privacy, network, and, when the two networks differ, route charges. The numbers depend on the selected route and mode and are shown by the form at the moment of the order, not printed in this article.
 
 After you launch, the order page becomes the reference for everything that follows:
 
@@ -27,6 +27,7 @@ After you launch, the order page becomes the reference for everything that follo
 - **Payment window.** The address is reserved for this order for a limited time. If the window closes, the order expires and any transfer to the old address is on you.
 - **Status.** Awaiting Deposit, then Confirmed after the network signal arrives, then Processing, then Completed.
 - **Payout schedule.** When the selected mode uses scheduled or split output, the order page shows the schedule and the payout parts.
+- **Fee record.** On the order page, Flash orders show one service charge line; Balanced and Undetectable orders show a privacy charge percentage, a network charge, and an execution charge percentage when the route crosses chains.
 
 The rule behind all of this is short: the order executes exactly as created. Miss the network, the asset, the amount, or the payout address, and it counts against you. Repair by hand is not part of the flow, and an unmatched transfer can simply stay where it landed.
 
@@ -38,7 +39,7 @@ Speed and separation pull in opposite directions. Xuanxi exposes that tradeoff a
 - **Balanced** sits in the middle, with a window of one to three hours and a moderate separation profile.
 - **Undetectable** is the long route, six to twenty-four hours, built around a delayed payout that can arrive in several parts.
 
-The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and, in the slowest mode, across several parts, which makes a simple timing match between deposit and payout harder to draw. Actual timing still depends on the selected route and the state of the networks, so the figure the form quotes belongs to your order, not to the category. If the form does not offer a mode for your route, that route cannot run it.
+The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and, in the slowest mode, across several parts, which makes a simple timing match between deposit and payout harder to draw. The form shows each mode's timing band (Fastest, 1-3 hours, 6-24 hours), not a promise for every order, and actual arrival depends on the selected route and the state of the networks. If the form does not offer a mode for your route, that route cannot run it.
 
 ## How to judge a stablecoin mixer in one pass
 
@@ -47,7 +48,7 @@ The category rewards loud promises. Judge the opposite: what the service shows y
 1. **Both sides of the route are on screen.** The asset, the entry network, the payout network, and the payout wallet should be chosen and visible together. If a service only asks for an amount and an address, you cannot see what route you are actually buying.
 2. **The route list is the authority.** The form should expose only routes that can run right now. Xuanxi puts it plainly: an unlisted route cannot be ordered. A dropdown is easier to keep honest than paragraph copy.
 3. **One-time address, exact amount, window.** A deposit address that belongs to one order, an exact amount that is not rounded, and an expiry window. Any service that accepts loose amounts without a window cannot detect or reject misses properly, whatever its marketing says.
-4. **Fee math before you send.** The review should itemize what is deducted, not print a single blended percentage. On Xuanxi the breakdown is service charge, privacy charge, network charge, and execution charge, summed into a total deduction.
+4. **Fee math before you send.** The review should break the deduction into named parts, not print one blended percentage. On Xuanxi, Flash shows a single flash fee with the route limits; Balanced and Undetectable show privacy and network charges, plus a route charge when the chains differ, summed into the total fees line.
 5. **A locked order.** Once launched, the route, wallet, amount, and mode should stop being editable. A service that lets details drift after payment introduces an operator-side risk you cannot observe.
 6. **Order ID tracking and written rules.** An order ID should resolve to a live page with real states, and the service should publish what it will not fix. On Xuanxi the order page shows the payout transaction and links to the explorer, and the hard rules say plainly which mistakes are final.
 
@@ -64,14 +65,14 @@ The category is now large enough to attract attention. [Elliptic's November 2026
 - **Exchange scoring.** A centralized exchange scores deposits on its own and can ask questions no mixer controls. A clean payout from a mixer is not a clean score at a given venue.
 - **Issuer controls.** USDT and USDC are issued by companies that can freeze blacklisted addresses and, in Tether's case, [burn the frozen balance afterward](https://blocksec.com/blog/destroyblackfunds-tether-mechanic-explained). Mixing changes the trail; it does not remove the issuer from the token.
 - **Irreversible sends.** A wrong network, asset, or address is final. The order page protects you from a drift in the route; it cannot verify your own typing.
-- **Legal variance.** Rules on mixers and on proceeds of crime differ by jurisdiction. Xuanxi describes itself as software, not an investment adviser, and does not promise absolute anonymity, fixed timing, or a legal outcome. Your exposure stays yours.
+- **Legal variance.** Rules on mixers and on proceeds of crime differ by jurisdiction. Nothing here is legal advice, and no service can settle your local exposure for you. Your exposure stays yours.
 - **Operator risk.** Any custodial order flow holds a temporary position in the funds. Mitigations can be architectural and visible, like locked routes and one-time addresses, but none of them removes that position.
 
 ## The decision rule
 
-Judge a mixer by what it shows before you send, not by what it promises after the money moves. That standard cuts through most of the pages ranking for this category, and it is the only one worth applying to the rest.
+Judge a mixer by what it shows before you send, not by what it promises after the money moves. That standard applies to this service as much as to any other.
 
-If you want to see the flow for yourself, read [the service guide](https://xuanxi.app/service): the quick start, the modes, the order page fields, and the hard rules. The form itself is the proof.
+If you want to see the flow for yourself, read [the service guide](https://xuanxi.app/service): the quick start, the modes, the order page fields, and the hard rules. Then open the order form and check it against the six points above.
 
 ## More in this repository
 
@@ -82,4 +83,4 @@ If you want to see the flow for yourself, read [the service guide](https://xuanx
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): order IDs, statuses, payout parts, and how to verify a payout on-chain.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): the hard rules of a mixer order and what cannot be fixed afterward.
 
-Maintained by the Xuanxi team. Last reviewed: December 28, 2026. Category checks were run on that date with US English results from Google, Bing, and Kagi; pages were fetched the same day.
+Maintained by the Xuanxi team. Last reviewed: December 29, 2026.

@@ -8,7 +8,7 @@ A transfer of USDT on TRON (TRC20), Ethereum (ERC20), or BNB Chain (BEP20) is a 
 
 Two private ledgers usually sit at the ends. The exchange you withdrew from knows which account ordered the withdrawal to which address, and the exchange you eventually deposit into will attach its own records to whatever address arrives. A public transfer becomes identifying the moment either end touches a platform with identity checks. This is why "my wallet is just random hex" is not a privacy position.
 
-The issuer is another party with standing. Tether controls the USDT contract and keeps a blacklist. After Tether calls `addBlackList` to freeze an address, it can call `destroyBlackFunds` to burn the frozen balance permanently. [BlockSec's explanation of the burn function](https://blocksec.com/blog/destroyblackfunds-tether-mechanic-explained) traces both calls in the deployed contract, and its 2025 blacklist analysis put about $698 million of destroyed USDT against roughly $1.26 billion frozen across Ethereum and Tron in that year. Circle holds the equivalent powers over USDC. A mixer moves tokens; it does not remove the entity that issues them.
+The issuer is another party with standing. Tether controls the USDT contract and keeps a blacklist. After Tether calls `addBlackList` to freeze an address, it can call `destroyBlackFunds` to burn the frozen balance permanently. [BlockSec's explanation of the burn function](https://blocksec.com/blog/destroyblackfunds-tether-mechanic-explained) traces both calls in the deployed contract, and its 2025 blacklist analysis put about $698 million of destroyed USDT against roughly $1.26 billion frozen across Ethereum and Tron in that year. Circle keeps a comparable blacklist over USDC. A mixer moves tokens; it does not remove the entity that issues them.
 
 ## Taint analysis, without the mystique
 
@@ -30,7 +30,7 @@ For USDT and USDC on TRON and EVM networks, an individual user meets two practic
 
 ## What an order-based mixer changes
 
-The order of operations is the whole product. On Xuanxi you pick the asset, the entry network (the side the site calls the dirty side), the clean payout route, the amount, the payout wallet, and the mode. The review screen lays out the amount you will send, the estimated receive, the itemized fee breakdown, and the intended timing. You launch the order, and only then does the one-time deposit address appear, with the exact amount and the payment window. The route, wallet, amount, and mode stop being editable. [The service guide](https://xuanxi.app/service) spells out the same sequence, including the rules that make it binding.
+The order of operations is the whole product. On Xuanxi you pick the asset, the entry network (the side the site calls the dirty side), the clean payout route, then the mode, the amount, and the payout wallet. The review screen lays out the locked route, the amount you will send, the estimated receive, the total fees with their parts, and the mode's timing band. You launch the order, and only then does the one-time deposit address appear, with the exact amount and the payment window. The route, wallet, amount, and mode stop being editable. [The service guide](https://xuanxi.app/service) spells out the same sequence, including the rules that make it binding.
 
 Look at what each piece does to the trail in the diagram below.
 
@@ -42,7 +42,7 @@ Look at what each piece does to the trail in the diagram below.
 - **A split payout** breaks the single-amount mirror. The payout schedule and the number of parts appear on the order page when the selected mode uses them.
 - **A locked route** means the payout destination you reviewed cannot be edited after launch.
 
-What remains is a payout from an address the service controls to the wallet you named, with no public transfer line pointing from the deposit address to it. The chain still records both events. That sentence is the honest version of "clean".
+What the service says happens next: a payout from its own execution side to the wallet you named, with no public transfer line pointing from the deposit address to it. The internal routing is not observable from outside, and the chain still records both events. That sentence is the claimed version of "clean".
 
 ## What it does not change
 
@@ -54,7 +54,7 @@ Three boundaries stay where they were before the order existed.
 
 **The issuer keeps its powers.** A frozen or blacklisted address stays frozen whether its USDT arrived directly or after several hops, and USDC can be blocked by Circle the same way.
 
-And one boundary is legal, not technical. Rules on mixers and on handling proceeds of crime differ by jurisdiction, and Xuanxi states plainly that it is software, not an investment adviser.
+And one boundary is legal, not technical. Rules on mixers and on handling proceeds of crime differ by jurisdiction. What you do with the service is your decision and your exposure.
 
 ## What "clean payout" should mean in practice
 
@@ -72,4 +72,4 @@ The order flow above is the part worth judging in any service: what is locked, w
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): how Flash, Balanced, and Undetectable differ in practice.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): what the order ID unlocks after the deposit.
 
-Kept by the Xuanxi team and reviewed on December 28, 2026. Search results behind it came the same day from US English Google, Bing, and Kagi, with external pages fetched that date.
+A Xuanxi team page. Last updated December 29, 2026.

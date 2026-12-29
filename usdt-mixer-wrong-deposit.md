@@ -1,6 +1,6 @@
 # Wrong Amount, Wrong Network, Expired Window: What a Mixer Order Can and Cannot Fix
 
-There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) is unusually direct about the consequences. Read them before you need them.
+There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) spells out the consequences. Read them before you need them.
 
 ## Paid means locked
 
@@ -71,4 +71,4 @@ Before the deposit, read the five fields out loud: asset, entry network, payout 
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): reading the order page after a failed or expired deposit.
 - [How USDT mixing works](how-usdt-mixing-works.md): why one-time addresses and locked routes work the way they do.
 
-Xuanxi team note, December 28, 2026. Recovery guidance here draws on a same-day look at Google, Bing, and Kagi results in US English; the linked pages were fetched on the same date.
+Xuanxi team note, December 29, 2026. Re-checked against the live site.
