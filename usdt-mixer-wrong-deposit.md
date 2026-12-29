@@ -1,0 +1,74 @@
+# Wrong Amount, Wrong Network, Expired Window: What a Mixer Order Can and Cannot Fix
+
+There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) is unusually direct about the consequences. Read them before you need them.
+
+## Paid means locked
+
+An order-based mixer decides everything that matters before money moves: which asset, which entry network, which clean payout route, which payout wallet, how much, and which mode. On Xuanxi all of it is shown in a review step, and launching the order locks it. The order page states the rule in plain words: this ticket keeps the original route, wallet, and amount locked, and no edits are applied after launch.
+
+That design is the product. A single-use deposit address, an exact figure to send, and a fixed payout wallet are what let a watcher match the deposit and a payout routine fire with no human in the middle. The cost of removing the human is that there is no human to ask for an exception. The order page puts it this way: wrong chain, wrong amount, or edited wallet stops the ticket.
+
+## The four user-side failures
+
+The hard-rules page lists four errors and assigns them to the user: wrong network, wrong asset, wrong amount, wrong payout address. Each behaves differently on-chain, and none is repaired by hand.
+
+**Wrong network.** The one-time address belongs to one network. A transfer of the same ticker on another chain does not arrive there in any way the order can use. The tokens stay on the chain you actually used, at the address you sent them to. An address format check would not have saved you: EVM networks share formats, so a valid-looking address proves very little.
+
+**Wrong asset.** USDT and USDC are different tokens, and a USDC transfer to a USDT order's address is a wrong asset even when the dollar value matches. USDT itself exists as several tokens on different chains; the form makes you pick the network for a reason.
+
+**Wrong amount.** The order expects an exact amount for detection, and the site warns against rounding it. Sending less leaves the order short; sending more does not make the payout larger; either way the amount no longer matches the order. A top-up transfer after the first one does not silently fix an underpayment either, because the order is built around one exact deposit.
+
+**Wrong payout address.** The wallet you enter is locked with the route. If it belongs to the wrong network, is mistyped, or is not yours, the payout still goes there. A locked route protects you from drift after launch. It cannot verify that you typed the destination correctly.
+
+For all four, the published rule is the same: it is a user-side failure, broken deposits are not manually repaired, and a transfer that cannot be matched to a valid order may simply remain on the one-time deposit address. The site adds that it does not manually move failed deposits. That last sentence is the honest version of "we cannot help": there is no support desk with a reverse button, and a service that quietly offers one for a fee is describing a different and riskier process.
+
+## Deliberate underpayment closes the order
+
+One case sits apart from the rest. When the service detects a deliberately incorrect payment amount, the order is closed as rejected and no payout is issued. The order page explains that the expected and received amounts were recorded for review. The state is labelled FRAUD on the page, and the payout block is disabled.
+
+The distinction between a mistake and a deliberate short payment matters to the operator. For the person who made the mistake, the outcome is the same: no payout, no manual repair. Read the exact amount twice.
+
+## The expired window is final for that ticket
+
+Every order gets a payment window: the one-time address stays reserved only for a set stretch of time. Once that window closes before the deposit is detected, the order moves to Expired, the deposit gate closes, and the page tells you not to send funds to the expired ticket. The address is locked and dead for that order.
+
+The recovery path is not to top up the old address. It is to start a new order, verify the route again, and send only to the new one-time address. The rule that catches people is the second transfer: a late payment to an expired address is not matched to the closed order, and the same "may remain on the one-time address" language applies.
+
+![The Xuanxi service guide hard rules section: paid means locked, the machine executes the order as created, and wrong network, asset, amount or payout address is user-side failure.](assets/service-guide.png)
+
+## If the transfer already left your wallet
+
+A wrong-network or wrong-amount transfer is alarming, and the first instinct is the wrong one: send a correction payment. Do not. The guidance written for general wrong-network transfers is blunt: [do not send another payment to fix the first](https://xtether.com/help/wrong-network), save the public transfer record, and accept that recovery may not be possible.
+
+What to do instead, in order:
+
+1. **Stop sending.** No second transfer to the same address, no "correction" deposit, no top-up.
+2. **Secure the evidence.** Copy the transaction hash from the wallet or exchange you sent from, and open it on the explorer of the network you actually used. Confirm the network, the token, the amount, and the destination on the record.
+3. **Open your order by its order ID.** The order page shows the required pay-in next to the amount received before lock, plus the current state: Awaiting Deposit, Expired, Failed, or FRAUD. That pair of numbers tells you exactly how far off the transfer was.
+4. **Check who controls the receiving address.** This is the factor that decides whether anything can be recovered at all. If you sent to your own wallet on a network where the address also exists, the tokens may be accessible from that wallet on the other chain. If the destination was an exchange address, the exchange decides whether to help and what it charges; [Daya's write-up on wrong-network USDT](https://daya.co/blog/sent-usdt-on-wrong-network) walks through why control of the address decides the outcome. Xuanxi's hard rules already state the policy for a one-time address: no manual repair and no manual move.
+5. **Check the order state before creating a duplicate.** The service guide says to use Find Order before creating duplicates; a second order while the first is still alive is a second payment problem, not a fix.
+6. **Start fresh if you still need the transfer.** Create a new order with a new one-time address and send the exact amount it asks for. The previous window and address stay closed.
+
+If the money landed somewhere you do not control, such as a smart contract or a service address on the wrong chain, only the controller of that address can return it. Many exchanges handle wrong-network deposits only as a paid, case-by-case process, if at all, as [Stablecoin Insider's recovery guide](https://stablecoininsider.org/recover-usdt-wrong-network/) describes. None of that changes the mixer's rule.
+
+## Why the rules are this strict
+
+It is fair to ask why a service would not simply correct an honest mistake. The answer is in the same hard-rules page: the order executes as created, automatically. The one-time address and exact amount are what let a watcher match a deposit to one order without asking anyone anything; the lock on payout details is what lets the payout run without a second review. Manual exceptions would put a human back in the middle of a flow whose main promise is that no human touches it.
+
+Read the hard rules as the architecture, not as a threat. Every automated order flow you will meet in this category carries a version of the same constraints; some print them, and some let you find out after the fact. [The service guide](https://xuanxi.app/service) states Xuanxi's version in full.
+
+## Where Xuanxi fits
+
+Xuanxi publishes the four user-side failures, the no-manual-repair rule, the FRAUD closure, and the expired-window warning on one page. The order page repeats the relevant part exactly when it matters: the expired ticket tells you not to send funds, and the underpaid one says no payout will be issued. Tracking lives in the order console: [Find Order](https://xuanxi.app/order-search) looks the order up by ID, and the hard rules say to use it before creating duplicates.
+
+## The decision rule
+
+Before the deposit, read the five fields out loud: asset, entry network, payout network, payout wallet, exact amount. Then check the payment window. After the deposit, nothing about the order can change, so a minute of reading before you send is worth more than any recovery step after.
+
+## More in this repository
+
+- [README](README.md): the six checks that belong before a deposit.
+- [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): reading the order page after a failed or expired deposit.
+- [How USDT mixing works](how-usdt-mixing-works.md): why one-time addresses and locked routes work the way they do.
+
+Xuanxi team note, December 28, 2026. Recovery guidance here draws on a same-day look at Google, Bing, and Kagi results in US English; the linked pages were fetched on the same date.

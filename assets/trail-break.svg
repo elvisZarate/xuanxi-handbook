@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
+  <title id="title">What the ledger records after a mix: a public deposit record and a public payout record with no public transfer edge between them</title>
+  <desc id="desc">Left: deposit record from sending wallet to one-time deposit address. Middle: service side with locked route, chosen wait, and optional split payout, no public transfer line. Right: payout record from service source to payout wallet.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-title { font: 700 25px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .t-sub { font: 400 14.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .hdr { font: 700 14px 'Segoe UI', Arial, sans-serif; }
+      .box { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .mid { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #1e3a8a; }
+      .midn { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .band { font: 400 13.5px 'Segoe UI', Arial, sans-serif; fill: #78350f; }
+      .bandb { font: 700 13.5px 'Segoe UI', Arial, sans-serif; fill: #78350f; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="48" class="t-title">What the ledger records after a mix</text>
+  <text x="36" y="74" class="t-sub">Two public transfers and no public line between them. The chain stays public; the direct edge does not.</text>
+
+  <!-- Deposit record -->
+  <rect x="32" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="128" class="hdr" fill="#365314">Deposit record · public</text>
+  <rect x="48" y="148" width="120" height="44" rx="8" fill="#ecfccb" stroke="#84cc16" stroke-width="1.2"/>
+  <text x="60" y="167" class="box">Sending</text>
+  <text x="60" y="183" class="box">wallet</text>
+  <line x1="172" y1="170" x2="204" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="173" y="146" class="lbl" font-size="11">deposit</text>
+  <rect x="212" y="148" width="134" height="44" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="222" y="167" class="box">One-time</text>
+  <text x="222" y="183" class="box">deposit address</text>
+  <text x="48" y="222" class="lbl">Seen on-chain: sender, recipient, amount, time.</text>
+  <text x="48" y="238" class="lbl">The address belongs to this order only.</text>
+
+  <!-- Service side -->
+  <rect x="394" y="102" width="332" height="146" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="410" y="128" class="hdr" fill="#1e40af">Service side · not a public transfer</text>
+  <text x="410" y="156" class="mid">Locked route and chosen wait</text>
+  <text x="410" y="180" class="mid">Split payout when the mode schedules it</text>
+  <text x="410" y="204" class="midn">No transaction runs from the deposit address</text>
+  <text x="410" y="220" class="midn">to the payout wallet.</text>
+  <text x="410" y="240" class="lbl">The two records below are never joined publicly.</text>
+
+  <!-- Payout record -->
+  <rect x="758" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="774" y="128" class="hdr" fill="#365314">Payout record · public</text>
+  <rect x="774" y="148" width="120" height="44" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="786" y="167" class="box">Service</text>
+  <text x="786" y="183" class="box">source</text>
+  <line x1="898" y1="170" x2="930" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="901" y="146" class="lbl" font-size="11">payout</text>
+  <rect x="938" y="148" width="134" height="44" rx="8" fill="#ecfccb" stroke="#84cc16" stroke-width="1.2"/>
+  <text x="948" y="167" class="box">Your fresh</text>
+  <text x="948" y="183" class="box">payout wallet</text>
+  <text x="774" y="222" class="lbl">Seen on-chain: sender, recipient, amount, time.</text>
+  <text x="774" y="238" class="lbl">Often split into several parts by mode.</text>
+
+  <!-- Bottom band -->
+  <rect x="32" y="272" width="1056" height="104" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="52" y="300" class="bandb">What the ledger still shows: the deposit, the payout, their amounts and times, and any reuse of an address.</text>
+  <text x="52" y="324" class="band">What the ledger does not show: a transaction that runs from the deposit address to the payout wallet.</text>
+  <text x="52" y="348" class="band">An analyst still scores amount, timing, and wallet behavior. A guess can be made. A guess is not a mapping.</text>
+</svg>
