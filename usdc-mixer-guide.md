@@ -46,7 +46,7 @@ The USDC-specific checks are short. Run them in this order, because each one ass
 
 ## Where Xuanxi fits
 
-Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no sign-up, no email, no KYC step.
+Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no sign-up, no verification, no KYC.
 
 On the policy side, the site states a "No logs" commitment and a Tor onion mirror in its footer. Those are the operator's statements about its own systems. What an outside reader can check in one pass is the machinery: a one-time address, an exact amount, a locked route, itemized fees, a status page, and a written hard-rules page that says which mistakes are final. [The service guide](https://xuanxi.app/service) is the compact version of all of it.
 
@@ -67,5 +67,7 @@ For USDC, check the token version first, the network second, and the pre-send de
 - [README](README.md): the full pre-send checklist for stablecoin mixers.
 - [How USDT mixing works](how-usdt-mixing-works.md): what taint analysis reads from a transfer trail.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): statuses and payout proof on the order page.
+
+Chinese edition: [USDC 混币指南](zh/usdc-mixer-guide.md)
 
 Prepared and maintained by the Xuanxi team; reviewed December 29, 2026.

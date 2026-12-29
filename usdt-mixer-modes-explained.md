@@ -21,7 +21,7 @@ Network confirmations run their own clock, separate from the mode. Most USDT tra
 A few details sit behind the table:
 
 - **Flash needs a different payout route or asset.** The fastest profile is built for moving across routes, not for returning the same asset on the same network. A same-route order is expected to use Balanced or Undetectable, and the form will not offer Flash where the fast route is unavailable.
-- **Balanced is the site's named default route.** The service copy calls it the default clean route, and it is faster than the deepest mode and heavier than a plain swap. The form itself opens on Flash whenever Flash is available and falls back to Balanced when it is not.
+- **Balanced is the site's named default route.** The service copy calls it the default clean route, and on waiting time it sits between Flash and Undetectable. The form itself opens on Flash whenever Flash is available and falls back to Balanced when it is not.
 - **Undetectable is the longest.** Six to twenty-four hours is the timeline shown in the form, and the mode is described as a multi-part delayed flow. When the selected mode uses scheduled output, the order page shows the payout schedule and how many parts the payout has.
 
 Timing is a property of the route as much as of the mode. A slow chain, congestion, or a large amount can move the actual arrival inside the window. The form prints the band for each mode (Fastest, 1-3 hours, 6-24 hours); it is not a per-order promise.
@@ -67,5 +67,7 @@ Pick a mode by how much time you can trade for separation, not by which label so
 - [README](README.md): how to judge a mixer before sending, in six checks.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): what the hard rules say when a deposit goes wrong.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): how split payouts appear on the order page.
+
+Chinese edition: [洗法对比](zh/usdt-mixer-modes-explained.md)
 
 Maintained by the Xuanxi team; last checked December 29, 2026.

@@ -24,13 +24,13 @@ Each method is a model, not a measurement. The same source notes where the model
 
 [Elliptic sorts mixers into six families](https://www.elliptic.co/insights/types-of-crypto-mixers/): centralized Bitcoin mixers that pay out through chains of fresh addresses; centralized altcoin mixers that route funds through DeFi; nested "laundering as a service" providers that make funds look like exchange withdrawals; CoinJoin, which merges several users into one Bitcoin transaction; shielded transaction wallets, where assets move into a contract and out at visually unshielded addresses; and smart contract mixers that return an asset from a shared pool.
 
-Stablecoins were historically rare on the list. Launderers tended to break a trace in Bitcoin or Ether first and swap to stablecoins later. Elliptic's November 2026 report puts direct stablecoin inflows above $380 million for the February to August 2026 window, counted across smart contract mixers and shielded wallets. Railgun alone received over $200 million in stablecoins in that window, split roughly evenly between USDT and USDC, with a further $24 million in DAI. Tornado Cash took in nearly $80 million in stablecoins, mostly DAI, a token no issuer can freeze. USDC dominated a smart contract service that screens deposits before accepting them. The pattern says the two questions that matter for a stablecoin are distinct: who breaks the on-chain link, and who can still freeze the token.
+Stablecoins were historically rare on the list. Launderers tended to break a trace in Bitcoin or Ether first and swap to stablecoins later. Elliptic's December 2026 report puts direct stablecoin inflows above $380 million for the February to August 2026 window, counted across smart contract mixers and shielded wallets. Railgun alone received over $200 million in stablecoins in that window, split roughly evenly between USDT and USDC, with a further $24 million in DAI. Tornado Cash took in nearly $80 million in stablecoins, mostly DAI, a token no issuer can freeze. USDC dominated Privacy Cash, a smart contract mixer that screens deposits before accepting them. The pattern says the two questions that matter for a stablecoin are distinct: who breaks the on-chain link, and who can still freeze the token.
 
 For USDT and USDC on TRON and EVM networks, an individual user meets two practical shapes. Smart contract systems pool assets and pay from a shared contract. Custodial, order-based mixers take a deposit to a one-time address, run a payout from their own float, and show you the route before you send. Xuanxi belongs to the second shape.
 
 ## What an order-based mixer changes
 
-The order of operations is the whole product. On Xuanxi you pick the asset, the entry network (the side the site calls the dirty side), the clean payout route, then the mode, the amount, and the payout wallet. The review screen lays out the locked route, the amount you will send, the estimated receive, the total fees with their parts, and the mode's timing band. You launch the order, and only then does the one-time deposit address appear, with the exact amount and the payment window. The route, wallet, amount, and mode stop being editable. [The service guide](https://xuanxi.app/service) spells out the same sequence, including the rules that make it binding.
+The order of operations is the whole product. On Xuanxi you pick the asset, the entry network (the side the site calls the dirty side), the clean payout route, then the mode, the amount, and the payout wallet. The review screen lays out the locked route, the amount you will send, the estimated receive, the total fees with their parts, and the mode's timing band. You launch the order, and the one-time deposit address and payment window appear; the order page restates the exact amount. The route, wallet, amount, and mode stop being editable. [The service guide](https://xuanxi.app/service) spells out the same sequence, including the rules that make it binding.
 
 Look at what each piece does to the trail in the diagram below.
 
@@ -71,5 +71,7 @@ The order flow above is the part worth judging in any service: what is locked, w
 - [README](README.md): six checks for judging a stablecoin mixer before money moves.
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): how Flash, Balanced, and Undetectable differ in practice.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): what the order ID unlocks after the deposit.
+
+Chinese edition: [USDT 混币原理](zh/how-usdt-mixing-works.md)
 
 A Xuanxi team page. Last updated December 29, 2026.

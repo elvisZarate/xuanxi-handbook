@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc">
-  <title id="title">旋洗订单流程：先锁路线和金额，开单后才出现一次性入金信息</title>
+  <title id="title">旋洗订单流程：先锁路线和金额，入金地址和付款窗口开单后才出现</title>
   <desc id="desc">旋洗订单的五个阶段：锁路线、一次性入金信息、命中入金、出款循环、干净出款。洗单号贯穿各阶段，作为追踪钥匙。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -20,7 +20,7 @@
   <rect x="0" y="0" width="1120" height="470" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <text x="36" y="50" class="t-title">一笔旋洗订单：钱动之前锁死什么</text>
-  <text x="36" y="76" class="t-sub">路线和金额先定死。一次性入金信息只在开单后出现，此后订单里的任何东西都不再改。</text>
+  <text x="36" y="76" class="t-sub">路线和金额先定死，核对页都会列出。入金地址和付款窗口在开单后出现，此后订单里的任何东西都不再改。</text>
 
   <!-- Stage 1 -->
   <rect x="32" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -44,8 +44,9 @@
   <text x="270" y="162" class="rowb">一次性入金地址</text>
   <text x="270" y="190" class="rowb">准确金额</text>
   <text x="270" y="218" class="rowb">付款窗口</text>
-  <text x="270" y="252" class="note">开单后发出。</text>
-  <text x="270" y="270" class="note">永不复用。</text>
+  <text x="270" y="246" class="note">金额核对时已显示；</text>
+  <text x="270" y="263" class="note">地址和窗口开单后给出。</text>
+  <text x="270" y="282" class="note">永不复用。</text>
   <line x1="452" y1="213" x2="476" y2="213" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- Stage 3 -->
@@ -85,7 +86,7 @@
   <rect x="32" y="348" width="1056" height="88" rx="12" fill="#ecfccb" stroke="#84cc16" stroke-width="1.5"/>
   <text x="52" y="378" class="bar">洗单号：追踪钥匙</text>
   <text x="52" y="400" class="bar2">由你保管；打开洗单页和状态时间线：等入金 → 已命中 → 清洗中 → 已出款。</text>
-  <text x="52" y="420" class="bar2">免账号、免邮箱、免密码。开单后，路线、钱包、金额和洗法保持锁定。</text>
+  <text x="52" y="420" class="bar2">免账号、不注册、不验证。开单后，路线、钱包、金额和洗法保持锁定。</text>
   <g stroke="#65a30d" stroke-width="1.5" stroke-dasharray="5 5">
     <line x1="130" y1="324" x2="130" y2="348"/>
     <line x1="354" y1="324" x2="354" y2="348"/>

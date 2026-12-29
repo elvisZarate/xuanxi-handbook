@@ -10,7 +10,7 @@ Every USDT or USDC transfer is a public record: sender, recipient, amount. On Et
 
 What a mixer changes is the route between two ends. A deposit and a payout still exist on-chain; what should not exist is a public line that connects them. The hard part is not the idea. It is what happens between your decision and the first transfer, and how much of it you can see before you send.
 
-Xuanxi makes that visible in one place. The order form asks for six decisions, in this sequence: asset, entry network, clean payout route, mode, amount, payout wallet. The review step then shows the locked route, the exact amount to send, the estimated receive, the total fees, and the mode's timing band. Only after you launch the order do you get the one-time deposit address, the exact amount to transfer, and the payment window. From that moment the route is locked: no edits after launch.
+Xuanxi makes that visible in one place. The order form asks for six decisions, in this sequence: asset, entry network, clean payout route, mode, amount, payout wallet. The review step then shows the locked route, the exact amount to send, the estimated receive, the total fees, and the mode's timing band. Launching the order adds the one-time deposit address and the payment window, and the order page restates the exact amount to transfer. From that moment the route is locked: no edits after launch.
 
 ![Order flow: the route is chosen and locked before the one-time deposit address appears; the order then moves from Awaiting Deposit through Confirmed and Processing to Completed while it stays trackable by order ID.](assets/order-flow.svg)
 
@@ -54,11 +54,11 @@ The category rewards loud promises. Judge the opposite: what the service shows y
 
 ## Where Xuanxi fits
 
-Xuanxi handles two assets, USDT and USDC, across the networks listed in its form. The order flow is accountless: no sign-up, no email, no password, no KYC step. The order ID is the only key, and [Find Order](https://xuanxi.app/order-search) is where it is used; paste the ID from the created order and follow the status timeline. A Tor onion mirror is published in the site footer for readers who prefer that route.
+Xuanxi handles two assets, USDT and USDC, across the networks listed in its form. The order flow is accountless: no sign-up, no verification, no KYC step. The order ID is the only key, and [Find Order](https://xuanxi.app/order-search) is where it is used; paste the ID from the created order and follow the status timeline. A Tor onion mirror is published in the site footer for readers who prefer that route.
 
 The stated privacy policy is "No logs", and the site repeats a sharper version of the same positioning: no blind sends, no dirty payout, no reused trail. Read those as the service's own commitments, written by the operator. What can be checked in one pass is the machinery around them: one-time addresses, locked routes, exact amounts, itemized fees, a status page, and a hard-rules page with no manual repair lane. The full flow sits in the service guide.
 
-The category is now large enough to attract attention. [Elliptic's November 2026 report](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million in stablecoins going straight into smart-contract mixers and shielded wallets between February and August 2026, and read the flow as a compliance gap rather than a footnote. That attention applies to users too.
+The category is now large enough to attract attention. [Elliptic's December 2026 report](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million in stablecoins going straight into smart-contract mixers and shielded wallets between February and August 2026, and read the flow as a compliance gap rather than a footnote. That attention applies to users too.
 
 ## The risks no service removes
 

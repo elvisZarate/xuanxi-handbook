@@ -4,13 +4,13 @@ The transfer is sent, the address was right, and now the only thing between you 
 
 ## The order ID is the only key
 
-Xuanxi creates orders without an account: no sign-up, no email, no password. When an order launches, the next screen returns three things worth keeping:
+Xuanxi creates orders without an account: no sign-up, no verification. When an order launches, the next screen returns three things worth keeping:
 
 - **The order ID.** The identifier of this order and the only lookup key.
 - **The one-time deposit address.** Where the selected asset must come from the selected network.
 - **The exact amount and the payment window.** What to send and how long the address is reserved.
 
-Because no account exists, there is no password reset and no email recovery. Whoever holds the order ID can open the order page, which is a reason to keep it private: it is closer to a receipt with your addresses on it than to a public tracking code. It is also not the same thing as a wallet address or a transaction hash. Those are on-chain identifiers; the order ID is the service's identifier for the order.
+Because no account exists, there is no recovery flow. Whoever holds the order ID can open the order page, which is a reason to keep it private: it is closer to a receipt with your addresses on it than to a public tracking code. It is also not the same thing as a wallet address or a transaction hash. Those are on-chain identifiers; the order ID is the service's identifier for the order.
 
 To return to an order later, open [the order console](https://xuanxi.app/order-search) and paste the exact ID. Copy it from the order creation screen; do not retype it from memory.
 
@@ -77,5 +77,7 @@ Save the order ID the moment the order appears, verify the payout on the explore
 - [README](README.md): the pre-send checks any stablecoin mixer should pass.
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): why the slow mode pays out in parts.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): what happens when the status turns Expired or FRAUD.
+
+Chinese edition: [查单与出款核对](zh/usdt-mixer-order-tracking.md)
 
 Reviewed December 29, 2026 by the Xuanxi team.

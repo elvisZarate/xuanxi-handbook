@@ -71,4 +71,6 @@ Before the deposit, read the five fields out loud: asset, entry network, payout 
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): reading the order page after a failed or expired deposit.
 - [How USDT mixing works](how-usdt-mixing-works.md): why one-time addresses and locked routes work the way they do.
 
+Chinese edition: [错付与过期](zh/usdt-mixer-wrong-deposit.md)
+
 Xuanxi team note, December 29, 2026. Re-checked against the live site.
