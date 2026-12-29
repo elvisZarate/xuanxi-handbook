@@ -24,7 +24,7 @@ After you launch, the order page becomes the reference for everything that follo
 
 - **One-time deposit address.** Issued for this order only. Do not reuse it, and do not send a top-up to an old one.
 - **Exact amount.** The amount expected for detection. Do not round it and do not top it up after the fact.
-- **Payment window.** The address is reserved for this order for a limited time. If the window closes, the order expires and any transfer to the old address is on you.
+- **Payment window.** The address is reserved for this order for a limited time. If the window runs out before any deposit is seen, the order expires. A transfer that arrives at the old address afterward is not matched to a valid order: as the hard rules put it, funds may remain on the one-time deposit address.
 - **Status.** Awaiting Deposit, then Confirmed after the network signal arrives, then Processing, then Completed.
 - **Payout schedule.** When the selected mode uses scheduled or split output, the order page shows the schedule and the payout parts.
 - **Fee record.** On the order page, Flash orders show one service charge line; Balanced and Undetectable orders show a privacy charge percentage, a network charge, and an execution charge percentage when the route crosses chains.
@@ -39,7 +39,7 @@ Speed and separation pull in opposite directions. Xuanxi exposes that tradeoff a
 - **Balanced** sits in the middle, with a window of one to three hours and a moderate separation profile.
 - **Undetectable** is the long route, six to twenty-four hours, built around a delayed payout that can arrive in several parts.
 
-The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and, in the slowest mode, across several parts, which makes a simple timing match between deposit and payout harder to draw. The form shows each mode's timing band (Fastest, 1-3 hours, 6-24 hours), not a promise for every order, and actual arrival depends on the selected route and the state of the networks. If the form does not offer a mode for your route, that route cannot run it.
+The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and can split it into several parts, which makes a simple timing match between deposit and payout harder to draw. The form shows each mode's timing band (Fastest, 1-3 hours, 6-24 hours), not a promise for every order, and actual arrival depends on the selected route and the state of the networks. If the form withholds a mode, it is Flash: the fast route is switched off for that pair, or the pair is same-route. Balanced and Undetectable remain selectable.
 
 ## How to judge a stablecoin mixer in one pass
 

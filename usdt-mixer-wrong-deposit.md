@@ -44,7 +44,7 @@ What to do instead, in order:
 
 1. **Stop sending.** No second transfer to the same address, no "correction" deposit, no top-up.
 2. **Secure the evidence.** Copy the transaction hash from the wallet or exchange you sent from, and open it on the explorer of the network you actually used. Confirm the network, the token, the amount, and the destination on the record.
-3. **Open your order by its order ID.** The order page shows the required pay-in next to the amount received before lock, plus the current state: Awaiting Deposit, Expired, Failed, or FRAUD. That pair of numbers tells you exactly how far off the transfer was.
+3. **Open your order by its order ID.** The header gives the current state: Awaiting Deposit, Expired, Failed, or FRAUD. Until the ticket is closed as expired or flagged FRAUD, read two rows of the summary: Required pay-in, relabelled Original pay-in once a deposit is detected, and Watcher detected. A closed ticket instead shows the window as Closed, with Received before lock and Output estimate alongside. Comparing the two amounts tells you how far off the transfer was.
 4. **Check who controls the receiving address.** This is the factor that decides whether anything can be recovered at all. If you sent to your own wallet on a network where the address also exists, the tokens may be accessible from that wallet on the other chain. If the destination was an exchange address, the exchange decides whether to help and what it charges; [Daya's write-up on wrong-network USDT](https://daya.co/blog/sent-usdt-on-wrong-network) walks through why control of the address decides the outcome. Xuanxi's hard rules already state the policy for a one-time address: no manual repair and no manual move.
 5. **Check the order state before creating a duplicate.** The service guide says to use Find Order before creating duplicates; a second order while the first is still alive is a second payment problem, not a fix.
 6. **Start fresh if you still need the transfer.** Create a new order with a new one-time address and send the exact amount it asks for. The previous window and address stay closed.
@@ -60,6 +60,8 @@ Read the hard rules as the architecture, not as a threat. Every automated order 
 ## Where Xuanxi fits
 
 Xuanxi publishes the four user-side failures, the no-manual-repair rule, the FRAUD closure, and the expired-window warning on one page. The order page repeats the relevant part exactly when it matters: the expired ticket tells you not to send funds, and the underpaid one says no payout will be issued. Tracking lives in the order console: [Find Order](https://xuanxi.app/order-search) looks the order up by ID, and the hard rules say to use it before creating duplicates.
+
+The Xuanxi team writes this page about its own rules; take it as the service speaking for itself.
 
 ## The decision rule
 

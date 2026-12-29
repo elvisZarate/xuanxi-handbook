@@ -18,7 +18,7 @@ To return to an order later, open [the order console](https://xuanxi.app/order-s
 
 ## What the order page shows while you wait
 
-The order page is the reference for everything after launch. Its header carries the current state and whether the deposit gate is still open. Below it, the locked facts: the one-time inlet, the locked clean wallet, the payment window, the required pay-in, the received-before-lock amount, and the output estimate.
+The order page is the reference for everything after launch. Its header carries the current state and whether the deposit gate is still open. The summary block below follows that state. On a ticket that is not closed as Expired or FRAUD, it shows three rows: Required pay-in until a deposit is recorded (then Original pay-in), Watcher detected, and Clean payout. When the ticket closes as Expired or FRAUD, the block switches to Payment window: Closed, Received before lock, and Output estimate, and the content blurs. The one-time inlet and the locked clean wallet keep their own blocks.
 
 Two live blocks matter most during the wait:
 
@@ -67,6 +67,8 @@ The order console is also where a stuck question gets answered without support: 
 ## Where Xuanxi fits
 
 Xuanxi keeps the tracking simple on purpose: one order console, one status field per order, and a payout transaction with an explorer link. The order ID in, the state out. For a flow with no account, that is the right shape: nothing to log in to, nothing to recover, and nothing that can edit the locked order behind your back.
+
+This walkthrough is written by the Xuanxi team about its own order page; treat it as the operator describing itself.
 
 ## The decision rule
 

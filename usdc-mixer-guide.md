@@ -24,7 +24,7 @@ Where the route list is explicit about the network, the ambiguity shrinks. Where
 
 ## Which networks USDC runs on
 
-USDC lives on fewer chains than USDT. On December 28, 2026, the public route list of Xuanxi named USDC on Ethereum, Arbitrum One, Avalanche C-Chain, Optimism, Solana, Base, and Algorand. Some of those are EVM networks with familiar address formats; Solana and Algorand use their own. The list is volatile: availability changes with the service, so the order form is the authority at the moment of the order. Xuanxi states the rule directly: if the route is not listed, it is not available.
+USDC lives on fewer chains than USDT. On December 28, 2026, the public route list of Xuanxi carried USDC on seven chains: Ethereum (listed there as "USD Coin"), Arbitrum One, Avalanche C-Chain, Optimism, Solana, Base, and Algorand. Some of those are EVM networks with familiar address formats; Solana and Algorand use their own. The list is volatile: availability changes with the service, so the order form is the authority at the moment of the order. Xuanxi states the rule directly: if the route is not listed, it is not available.
 
 Two practical notes follow from the list:
 
@@ -47,6 +47,8 @@ The USDC-specific checks are short. Run them in this order, because each one ass
 ## Where Xuanxi fits
 
 Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no sign-up, no verification, no KYC.
+
+This guide comes from the Xuanxi team and covers its own service; weigh it as an operator's account, not outside reporting.
 
 On the policy side, the site states a "No logs" commitment and a Tor onion mirror in its footer. Those are the operator's statements about its own systems. What an outside reader can check in one pass is the machinery: a one-time address, an exact amount, a locked route, itemized fees, a status page, and a written hard-rules page that says which mistakes are final. [The service guide](https://xuanxi.app/service) is the compact version of all of it.
 

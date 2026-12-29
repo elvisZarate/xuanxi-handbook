@@ -2,6 +2,8 @@
 
 USDT moves in the open. Every transfer on TRON, Ethereum, or BNB Chain writes two addresses and a number into a public ledger, and if both addresses belong to you, any observer can connect them without effort. Mixing is the attempt to route a payout so the receiving end does not connect to the deposit by a public edge. [Xuanxi](https://xuanxi.app/) is a service built on that order flow. The mechanics come first: what the ledger actually shows, what analysis can infer from it, and what a mixer can change about either.
 
+Xuanxi publishes this explainer itself, so read its account of its own service as the operator speaking.
+
 ## What a USDT transfer publishes
 
 A transfer of USDT on TRON (TRC20), Ethereum (ERC20), or BNB Chain (BEP20) is a token movement inside a contract that records, at minimum, the sender, the recipient, the amount, and a timestamp. That record is permanent and readable by anyone with an explorer. The chain does not know your name. It does not need to. Your wallet does.
@@ -22,11 +24,11 @@ Each method is a model, not a measurement. The same source notes where the model
 
 ## Six kinds of mixing, and where stablecoins sit
 
-[Elliptic sorts mixers into six families](https://www.elliptic.co/insights/types-of-crypto-mixers/): centralized Bitcoin mixers that pay out through chains of fresh addresses; centralized altcoin mixers that route funds through DeFi; nested "laundering as a service" providers that make funds look like exchange withdrawals; CoinJoin, which merges several users into one Bitcoin transaction; shielded transaction wallets, where assets move into a contract and out at visually unshielded addresses; and smart contract mixers that return an asset from a shared pool.
+[Elliptic sorts mixers into six families](https://www.elliptic.co/insights/types-of-crypto-mixers/): centralized Bitcoin mixers that pay out through chains of fresh addresses; centralized altcoin mixers that route funds through DeFi; nested "laundering as a service" providers that make funds look like exchange withdrawals; CoinJoin, which merges several users into one Bitcoin transaction; shielded transaction wallets, where a shielded version of the asset is transferred privately and un-shielded back to the public blockchain; and smart contract mixers that return an asset from a shared pool.
 
 Stablecoins were historically rare on the list. Launderers tended to break a trace in Bitcoin or Ether first and swap to stablecoins later. Elliptic's December 2026 report puts direct stablecoin inflows above $380 million for the February to August 2026 window, counted across smart contract mixers and shielded wallets. Railgun alone received over $200 million in stablecoins in that window, split roughly evenly between USDT and USDC, with a further $24 million in DAI. Tornado Cash took in nearly $80 million in stablecoins, mostly DAI, a token no issuer can freeze. USDC dominated Privacy Cash, a smart contract mixer that screens deposits before accepting them. The pattern says the two questions that matter for a stablecoin are distinct: who breaks the on-chain link, and who can still freeze the token.
 
-For USDT and USDC on TRON and EVM networks, an individual user meets two practical shapes. Smart contract systems pool assets and pay from a shared contract. Custodial, order-based mixers take a deposit to a one-time address, run a payout from their own float, and show you the route before you send. Xuanxi belongs to the second shape.
+For USDT and USDC on TRON and EVM networks, an individual user meets two practical shapes. Smart contract systems pool assets and pay from a shared contract. Custodial, order-based mixers take a deposit to a one-time address, pay out from their own side, and show you the route before you send. Xuanxi belongs to the second shape.
 
 ## What an order-based mixer changes
 

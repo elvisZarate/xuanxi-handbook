@@ -15,7 +15,7 @@ Network confirmations run their own clock, separate from the mode. Most USDT tra
 | Mode | What the form says | Timing shown in the form | Payout shape |
 |---|---|---|---|
 | Flash | Fast route with a live receive estimate | Fastest | Single clean payout, no deep delay |
-| Balanced | Balanced privacy, cost, and waiting time | 1-3 hours | Controlled separation profile |
+| Balanced | Balanced privacy, cost, and waiting time | 1-3 hours | Controlled profile, can pay out in parts |
 | Undetectable | Strongest multi-part delayed separation flow | 6-24 hours | Scheduled payout, often in several parts |
 
 A few details sit behind the table:
@@ -26,7 +26,7 @@ A few details sit behind the table:
 
 Timing is a property of the route as much as of the mode. A slow chain, congestion, or a large amount can move the actual arrival inside the window. The form prints the band for each mode (Fastest, 1-3 hours, 6-24 hours); it is not a per-order promise.
 
-![Diagram: three mode timelines from deposit to payout. Flash is shortest with a single payout; Balanced spans one to three hours; Undetectable spans six to twenty-four hours with a split payout shown in several parts.](assets/modes-tradeoff.svg)
+![Diagram: three mode timelines from deposit to payout. Flash is shortest with a single payout; Balanced spans one to three hours; Undetectable spans six to twenty-four hours; both slower bars are split into parts.](assets/modes-tradeoff.svg)
 
 ## What the wait actually buys
 
@@ -34,9 +34,9 @@ A longer mode changes three visible things.
 
 **Time separation.** The deposit and the payout stop being neighbors on the ledger timeline. That matters against simple correlation: the easiest guess is the transfer that matches the deposit in an amount and a time window. A multi-hour gap widens the set of transfers that could belong to anyone.
 
-**A scheduled, split payout.** In the slowest mode the payout arrives on a schedule and can be split into several parts. A reader of the chain then has to link several outgoing transfers to one deposit instead of one, which is a much weaker pattern.
+**A scheduled, split payout.** Both slower modes can schedule the payout and split it into parts; when they do, the order page lists the payout cycle and each part. A reader of the chain then has to link several outgoing transfers to one deposit instead of one, which is a much weaker pattern.
 
-**A different fee and limit profile.** Modes carry their own privacy charge and minimum; under Flash the limits and the quote come live from the fast route. The review screen shows the numbers for the route you picked, and they are not printed here because they change; the total fees line is the number that counts for your order.
+**A different fee and limit profile.** Balanced and Undetectable carry a privacy charge and a minimum of their own; Flash quotes a fast-route fee with limits of its own. The review screen shows the numbers for the route you picked, and they are not printed here because they change; the total fees line is the number that counts for your order.
 
 What the wait does not buy is invisibility. The deposit is still on the chain, the payout is still on the chain, and the issuer can still freeze an address on its list. A longer mode makes a link harder to draw. It does not erase the two ends.
 
@@ -46,7 +46,7 @@ Three questions, in order.
 
 1. **Does the route allow the mode you want?** Flash is only selectable when the fast route is active for the pair you chose. If the form does not offer it, the route does not support it today.
 2. **What is the cost of waiting for this transfer?** A sale you need to settle today has a different time budget than a balance you are repositioning. Flash is for the first case; Balanced is the middle; Undetectable is for transfers where the separation matters more than the clock.
-3. **Is there an amount split you can live with?** The slowest mode can pay out in several parts. If a counterparty expects one exact incoming transfer, that shape will matter to them, and it will show on the order page as the payout schedule.
+3. **Is there an amount split you can live with?** Both slower modes can pay out in parts. If a counterparty expects one exact incoming transfer, that shape will matter to them, and it will show on the order page as the payout schedule.
 
 One rule survives every choice: the mode locks at launch. You cannot lengthen a Flash order after payment, and you cannot shorten an Undetectable order because the counterparty got impatient. Decide before the deposit address exists.
 
@@ -57,6 +57,8 @@ Search for a fast mixer and you will meet pages that promise instant mixing. Rea
 ## Where Xuanxi fits
 
 Xuanxi exposes the same three modes on its order form, with timing shown next to each: Fastest, 1-3 hours, and 6-24 hours. The mode sits in the review step next to the amount, the fees, and the payout wallet, and the whole route locks when the order launches. No account is involved: the order ID and the one-time deposit address are the only things you need to keep. [The service guide](https://xuanxi.app/service) collects the mode table, the order page fields, and the rule list in one place.
+
+Xuanxi publishes this comparison of its own modes; read it as a seller's account of its own product and verify the numbers in the form.
 
 ## The decision rule
 
