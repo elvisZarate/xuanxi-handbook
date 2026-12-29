@@ -20,7 +20,7 @@ Investigators rarely ask "who owns this coin". They ask how much of a balance is
 - **Haircut.** Taint spreads proportionally: if 10 percent of an input is tainted, 10 percent of each output is. Convenient, and increasingly arbitrary as volume grows.
 - **FIFO.** Units are treated in order: the oldest coin leaves first. Depends on an ordering assumption the chain does not actually prove.
 
-Each method is a model, not a measurement. The same source notes where the models struggle: a mixer deliberately breaks the link between deposits and withdrawals, so taint has to be re-established with statistics instead of direct tracing; high transaction volume spreads the estimate until it stops meaning much; and a bridge forces the trace to continue on another ledger. Analysts compensate with heuristics that group addresses and transactions: shared spending behavior, reuse of an address, identical amounts, tight timing. A payout that mirrors a deposit on several of those axes hands them an easy guess even when no contract ties the two ends together.
+Each method is a model, not a measurement. The same source notes where the models struggle: a mixer deliberately breaks the link between deposits and withdrawals, so taint has to be re-established with statistics instead of direct tracing; high transaction volume spreads the estimate until it stops meaning much; and a bridge forces the trace to continue on another ledger. In practice, analysts add heuristics that group addresses and transactions: shared spending behavior, reuse of an address, identical amounts, tight timing. A payout that mirrors a deposit on several of those axes hands them an easy guess even when no contract ties the two ends together.
 
 ## Six kinds of mixing, and where stablecoins sit
 
@@ -36,7 +36,7 @@ The order of operations is the whole product. On Xuanxi you pick the asset, the 
 
 Look at what each piece does to the trail in the diagram below.
 
-![Diagram: a deposit leaves the sending wallet to a one-time address; after a delay, the payout arrives from a separate source; no public transaction connects the deposit address to the payout address.](assets/trail-break.svg)
+![Diagram of the stated flow: a deposit leaves the sending wallet to a one-time address; after a delay, the payout arrives from a separate source; as the service states, no public transaction connects the deposit address to the payout address.](assets/trail-break.svg)
 
 - **A one-time deposit address** is issued for this order only. It is not your wallet address, and it is not reused for a second order.
 - **An exact amount** makes the deposit uniquely matchable for the service and harder to fold into mass transfers.
@@ -68,7 +68,7 @@ A mixer cannot turn a stablecoin into an anonymous instrument, and any service t
 
 The order flow above is the part worth judging in any service: what is locked, what is shown before payment, and what happens when something goes wrong. The companion pieces cover the tradeoffs in detail.
 
-## More in this repository
+## Other pages in this repository
 
 - [README](README.md): six checks for judging a stablecoin mixer before money moves.
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): how Flash, Balanced, and Undetectable differ in practice.

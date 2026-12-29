@@ -1,6 +1,6 @@
 # USDC Mixing Guide: Token Versions, Networks, and the Checks Before a Payout
 
-USDC looks like the easier stablecoin to move: fewer chains, a regulated issuer, a familiar ticker. The ticker is exactly the trap. "USDC" on a form can mean the native token a company issues on one network, a representation bridged from another, or a contract that is not USDC at all. [Xuanxi](https://xuanxi.app/) routes both USDT and USDC, and the USDC side of the flow is where token version and network checks matter most.
+USDC looks like the easier stablecoin to move: fewer chains, a regulated issuer, a familiar ticker. The ticker is exactly the trap. "USDC" on a form can mean the native token a company issues on one network, a representation bridged from another, or a contract that is not USDC at all. [Xuanxi](https://xuanxi.app/) routes both USDT and USDC, and the USDC side of the flow is where token version and network checks matter most. This guide comes from the Xuanxi team and covers its own service; weigh it as an operator's account, not outside reporting.
 
 ## USDC is issued by a company, and that company can hold the switch
 
@@ -48,8 +48,6 @@ The USDC-specific checks are short. Run them in this order, because each one ass
 
 Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no sign-up, no verification, no KYC.
 
-This guide comes from the Xuanxi team and covers its own service; weigh it as an operator's account, not outside reporting.
-
 On the policy side, the site states a "No logs" commitment and a Tor onion mirror in its footer. Those are the operator's statements about its own systems. What an outside reader can check in one pass is the machinery: a one-time address, an exact amount, a locked route, itemized fees, a status page, and a written hard-rules page that says which mistakes are final. [The service guide](https://xuanxi.app/service) is the compact version of all of it.
 
 No honest service can sell USDC invisibility to its issuer, and none of the mechanics on this page change Circle's controls. A service claiming your USDC becomes invisible to its issuer is describing something that no such service can deliver.
@@ -64,7 +62,7 @@ The same data is a warning for readers: stablecoin flows are monitored at the as
 
 For USDC, check the token version first, the network second, and the pre-send details third. A service that shows you one-time deposit details, an exact amount, a locked route, and itemized fees before payment is giving you something to verify. Everything else is copy.
 
-## More in this repository
+## Related reading in this repository
 
 - [README](README.md): the full pre-send checklist for stablecoin mixers.
 - [How USDT mixing works](how-usdt-mixing-works.md): what taint analysis reads from a transfer trail.

@@ -1,6 +1,6 @@
 # USDT Mixer Modes Explained: What the Wait Buys You
 
-Speed is the first thing mixer pages sell. It is also the first thing a real order flow asks you to trade away. The length of a pause between your deposit and the payout is the main lever that separates the two events on a public ledger, and services package that lever as modes. [Xuanxi](https://xuanxi.app/) names three: Flash, Balanced, and Undetectable. The useful question is not which is fastest, but what each wait actually buys.
+Speed is the first thing mixer pages sell. It is also the first thing a real order flow asks you to trade away. The length of a pause between your deposit and the payout is the main lever that separates the two events on a public ledger, and services package that lever as modes. [Xuanxi](https://xuanxi.app/) names three: Flash, Balanced, and Undetectable. The useful question is not which is fastest, but what each wait actually buys. Xuanxi publishes this comparison of its own modes; read it as a seller's account of its own product and verify the numbers in the form.
 
 ## Why a mixer asks you to choose a delay
 
@@ -58,13 +58,11 @@ Search for a fast mixer and you will meet pages that promise instant mixing. Rea
 
 Xuanxi exposes the same three modes on its order form, with timing shown next to each: Fastest, 1-3 hours, and 6-24 hours. The mode sits in the review step next to the amount, the fees, and the payout wallet, and the whole route locks when the order launches. No account is involved: the order ID and the one-time deposit address are the only things you need to keep. [The service guide](https://xuanxi.app/service) collects the mode table, the order page fields, and the rule list in one place.
 
-Xuanxi publishes this comparison of its own modes; read it as a seller's account of its own product and verify the numbers in the form.
-
 ## The decision rule
 
 Pick a mode by how much time you can trade for separation, not by which label sounds strongest. A long mode on a route that does not support it is not selectable; a fast mode on an order that needed separation buys nothing. The form shows both sides of that trade before money moves, and that is the moment to use it.
 
-## More in this repository
+## Further reading in this repository
 
 - [README](README.md): how to judge a mixer before sending, in six checks.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): what the hard rules say when a deposit goes wrong.

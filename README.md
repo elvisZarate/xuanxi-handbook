@@ -4,6 +4,8 @@ If you move USDT or USDC from a wallet that is tied to your identity, the payout
 
 This repository is maintained by Xuanxi itself. It documents one service and the category around it, so treat it as first-party documentation, not a neutral review.
 
+Start here: [How USDT mixing works](how-usdt-mixing-works.md), [USDC mixing guide](usdc-mixer-guide.md), [USDT mixer modes explained](usdt-mixer-modes-explained.md), [Tracking a USDT mixer order](usdt-mixer-order-tracking.md), [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md), and the [简体中文版 README](zh/README.md).
+
 ## The chain keeps a record. The order decides what it points to.
 
 Every USDT or USDC transfer is a public record: sender, recipient, amount. On Ethereum-style chains the token standard writes each transfer into the ledger, and anyone can read the history of both wallets. Tether and Circle, the companies behind the two tokens, can also freeze addresses on their own lists. None of that disappears because a service calls itself private.

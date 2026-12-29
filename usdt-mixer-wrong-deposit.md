@@ -1,6 +1,6 @@
 # Wrong Amount, Wrong Network, Expired Window: What a Mixer Order Can and Cannot Fix
 
-There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) spells out the consequences. Read them before you need them.
+There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) spells out the consequences. Read them before you need them. The Xuanxi team writes this page about its own rules; take it as the service speaking for itself.
 
 ## Paid means locked
 
@@ -44,7 +44,7 @@ What to do instead, in order:
 
 1. **Stop sending.** No second transfer to the same address, no "correction" deposit, no top-up.
 2. **Secure the evidence.** Copy the transaction hash from the wallet or exchange you sent from, and open it on the explorer of the network you actually used. Confirm the network, the token, the amount, and the destination on the record.
-3. **Open your order by its order ID.** The header gives the current state: Awaiting Deposit, Expired, Failed, or FRAUD. Until the ticket is closed as expired or flagged FRAUD, read two rows of the summary: Required pay-in, relabelled Original pay-in once a deposit is detected, and Watcher detected. A closed ticket instead shows the window as Closed, with Received before lock and Output estimate alongside. Comparing the two amounts tells you how far off the transfer was.
+3. **Open your order by its order ID.** The header gives the current state: Awaiting Deposit, Expired, Failed, or FRAUD. Until the ticket is closed as expired or flagged FRAUD, read the first two rows of the summary: Required pay-in, relabelled Original pay-in once a deposit is detected, and Watcher detected. A closed ticket instead shows the window as Closed, with Received before lock and Output estimate alongside. Comparing the two amounts tells you how far off the transfer was.
 4. **Check who controls the receiving address.** This is the factor that decides whether anything can be recovered at all. If you sent to your own wallet on a network where the address also exists, the tokens may be accessible from that wallet on the other chain. If the destination was an exchange address, the exchange decides whether to help and what it charges; [Daya's write-up on wrong-network USDT](https://daya.co/blog/sent-usdt-on-wrong-network) walks through why control of the address decides the outcome. Xuanxi's hard rules already state the policy for a one-time address: no manual repair and no manual move.
 5. **Check the order state before creating a duplicate.** The service guide says to use Find Order before creating duplicates; a second order while the first is still alive is a second payment problem, not a fix.
 6. **Start fresh if you still need the transfer.** Create a new order with a new one-time address and send the exact amount it asks for. The previous window and address stay closed.
@@ -61,13 +61,11 @@ Read the hard rules as the architecture, not as a threat. Every automated order 
 
 Xuanxi publishes the four user-side failures, the no-manual-repair rule, the FRAUD closure, and the expired-window warning on one page. The order page repeats the relevant part exactly when it matters: the expired ticket tells you not to send funds, and the underpaid one says no payout will be issued. Tracking lives in the order console: [Find Order](https://xuanxi.app/order-search) looks the order up by ID, and the hard rules say to use it before creating duplicates.
 
-The Xuanxi team writes this page about its own rules; take it as the service speaking for itself.
-
 ## The decision rule
 
 Before the deposit, read the five fields out loud: asset, entry network, payout network, payout wallet, exact amount. Then check the payment window. After the deposit, nothing about the order can change, so a minute of reading before you send is worth more than any recovery step after.
 
-## More in this repository
+## Related notes in this repository
 
 - [README](README.md): the six checks that belong before a deposit.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): reading the order page after a failed or expired deposit.

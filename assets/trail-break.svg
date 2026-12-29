@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
-  <title id="title">What the ledger records after a mix: a public deposit record and a public payout record with no public transfer edge between them</title>
-  <desc id="desc">Left: deposit record from sending wallet to one-time deposit address. Middle: service side with locked route, chosen wait, and optional split payout, no public transfer line. Right: payout record from service source to payout wallet.</desc>
+  <title id="title">Stated flow after a mix: a public deposit record and a public payout record with no public transfer edge between them, as the service describes it</title>
+  <desc id="desc">Stated flow as the service describes it. Left: deposit record from sending wallet to one-time deposit address. Middle: service side with locked route, chosen wait, and optional split payout, no public transfer line. Right: payout record from service source to payout wallet.</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
@@ -21,7 +21,7 @@
   <rect x="0" y="0" width="1120" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <text x="36" y="48" class="t-title">What the ledger records after a mix</text>
-  <text x="36" y="74" class="t-sub">Two public transfers and no public line between them. The chain stays public; the direct edge does not.</text>
+  <text x="36" y="74" class="t-sub">The stated flow: two public transfers and no public line between them. The chain stays public; the direct edge is what the service says it removes.</text>
 
   <!-- Deposit record -->
   <rect x="32" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -39,12 +39,12 @@
 
   <!-- Service side -->
   <rect x="394" y="102" width="332" height="146" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="410" y="128" class="hdr" fill="#1e40af">Service side · not a public transfer</text>
+  <text x="410" y="128" class="hdr" fill="#1e40af">Service side · stated internal step</text>
   <text x="410" y="156" class="mid">Locked route and chosen wait</text>
   <text x="410" y="180" class="mid">Split payout when the mode schedules it</text>
-  <text x="410" y="204" class="midn">No transaction runs from the deposit address</text>
-  <text x="410" y="220" class="midn">to the payout wallet.</text>
-  <text x="410" y="240" class="lbl">The two records below are never joined publicly.</text>
+  <text x="410" y="204" class="midn">As the service states: no transaction runs from</text>
+  <text x="410" y="220" class="midn">the deposit address to the payout wallet.</text>
+  <text x="410" y="240" class="lbl">Stated design: the records are not joined publicly.</text>
 
   <!-- Payout record -->
   <rect x="758" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -63,6 +63,6 @@
   <!-- Bottom band -->
   <rect x="32" y="272" width="1056" height="104" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="52" y="300" class="bandb">What the ledger still shows: the deposit, the payout, their amounts and times, and any reuse of an address.</text>
-  <text x="52" y="324" class="band">What the ledger does not show: a transaction that runs from the deposit address to the payout wallet.</text>
+  <text x="52" y="324" class="band">What the ledger does not show (stated flow): a transaction from the deposit address to the payout wallet.</text>
   <text x="52" y="348" class="band">An analyst still scores amount, timing, and wallet behavior. A guess can be made. A guess is not a mapping.</text>
 </svg>

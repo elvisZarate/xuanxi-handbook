@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title desc">
-  <title id="title">混币之后账本记下什么：公开的入金记录和公开的出款记录，中间没有公开转账连线</title>
-  <desc id="desc">左：从发送钱包到一次性入金地址的入金记录。中：服务侧的锁定路线、选好的等待与可选的分段出款，没有公开转账连线。右：从服务来源到收款钱包的出款记录。</desc>
+  <title id="title">按服务方的说法，混币之后账本记下什么：公开的入金记录和公开的出款记录，中间没有公开转账连线</title>
+  <desc id="desc">按服务方的说法：左：从发送钱包到一次性入金地址的入金记录。中：服务侧的锁定路线、选好的等待与可选的分段出款，没有公开转账连线。右：从服务来源到收款钱包的出款记录。</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
@@ -21,7 +21,7 @@
   <rect x="0" y="0" width="1120" height="410" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <text x="36" y="48" class="t-title">混币之后，账本上会记下什么</text>
-  <text x="36" y="74" class="t-sub">两笔公开转账，中间没有一条公开连线。链上依然公开，直接相连的那条边没有。</text>
+  <text x="36" y="74" class="t-sub">服务方声称的流程：两笔公开转账，中间没有一条公开连线。链上依然公开，直接相连的那条边不在。</text>
 
   <!-- Deposit record -->
   <rect x="32" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -38,12 +38,12 @@
 
   <!-- Service side -->
   <rect x="394" y="102" width="332" height="146" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="410" y="128" class="hdr" fill="#1e40af">服务侧 · 不是公开转账</text>
+  <text x="410" y="128" class="hdr" fill="#1e40af">服务侧 · 声称的内部环节</text>
   <text x="410" y="156" class="mid">锁死的路线和选好的等待</text>
   <text x="410" y="180" class="mid">洗法定时出款时拆成多段</text>
-  <text x="410" y="204" class="midn">没有交易从入金地址</text>
+  <text x="410" y="204" class="midn">按服务方说法：没有交易从入金地址</text>
   <text x="410" y="220" class="midn">到收款钱包。</text>
-  <text x="410" y="240" class="lbl">下面两条记录永远不会被公开连起来。</text>
+  <text x="410" y="240" class="lbl">服务方声称的设计：两条记录不会被公开连起来。</text>
 
   <!-- Payout record -->
   <rect x="758" y="102" width="330" height="146" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -61,6 +61,6 @@
   <!-- Bottom band -->
   <rect x="32" y="272" width="1056" height="104" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="52" y="300" class="bandb">账本仍会显示：入金、出款、它们的金额和时间，以及地址有没有被复用。</text>
-  <text x="52" y="324" class="band">账本不会显示：一笔从入金地址通往收款钱包的交易。</text>
+  <text x="52" y="324" class="band">按服务方说法，账本不会显示：一笔从入金地址通往收款钱包的交易。</text>
   <text x="52" y="348" class="band">分析人员仍会按金额、时间和钱包行为打分。可以猜，但猜不是映射。</text>
 </svg>

@@ -1,6 +1,6 @@
 # How to Track a USDT Mixer Order: Order IDs, Statuses, and Payout Proof
 
-The transfer is sent, the address was right, and now the only thing between you and a quiet wait is a string of letters and digits: the order ID. On an accountless order flow it is more than a reference number. It is the only key to the order page, the payout schedule, and the transaction proof. [Xuanxi](https://xuanxi.app/) issues one with every order; this guide covers what it opens, what the statuses mean, and how to check the payout on-chain when it lands.
+The transfer is sent, the address was right, and now the only thing between you and a quiet wait is a string of letters and digits: the order ID. On an accountless order flow it is more than a reference number. It is the only key to the order page, the payout schedule, and the transaction proof. [Xuanxi](https://xuanxi.app/) issues one with every order; this guide covers what it opens, what the statuses mean, and how to check the payout on-chain when it lands. This walkthrough is written by the Xuanxi team about its own order page; treat it as the operator describing itself.
 
 ## The order ID is the only key
 
@@ -54,7 +54,7 @@ Verification is therefore a checklist, not a glance:
 3. **Check the recipient.** The destination on the transaction should equal the locked payout wallet you entered, character for character. After launch the route cannot edit it; your job is to confirm it was right at launch.
 4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the deduction the page records: a single service charge line for Flash; a privacy charge, a network charge, and, when the route crosses chains, an execution charge for the slower modes.
 5. **Check the parts.** When the mode pays out in several parts, each part has its own transaction. Sum them and compare the total. The order page shows the part count and the payout cycle.
-6. **Check the status.** Completed on the order page and a confirmed payout transaction should agree. If the transaction is pending on the network, the page reflects that too.
+6. **Check the status.** The order page shows Completed only together with a payout transaction: the Payout transaction field, with its hash and an explorer link, appears once the order is completed. While the payout is still being sent, the status stays Processing and there is no transaction to check yet; confirmations on the payout side are counted on the explorer, not on the page.
 
 If you received the payout into an address you plan to use with an exchange, remember that the exchange scores the deposit on its own terms. The order page proves the service paid. It cannot promise how a third party will treat the coins.
 
@@ -68,13 +68,11 @@ The order console is also where a stuck question gets answered without support: 
 
 Xuanxi keeps the tracking simple on purpose: one order console, one status field per order, and a payout transaction with an explorer link. The order ID in, the state out. For a flow with no account, that is the right shape: nothing to log in to, nothing to recover, and nothing that can edit the locked order behind your back.
 
-This walkthrough is written by the Xuanxi team about its own order page; treat it as the operator describing itself.
-
 ## The decision rule
 
 Save the order ID the moment the order appears, verify the payout on the explorer rather than in a screenshot, and read the status literally. The order page is the source of truth from Awaiting Deposit to Completed, and it is available for as long as the order exists.
 
-## More in this repository
+## Next reads in this repository
 
 - [README](README.md): the pre-send checks any stablecoin mixer should pass.
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): why the slow mode pays out in parts.
