@@ -18,7 +18,7 @@ To return to an order later, open [the order console](https://xuanxi.app/order-s
 
 ## What the order page shows while you wait
 
-The order page is the reference for everything after launch. Its header carries the current state and whether the deposit gate is still open. The summary block below follows that state. On a ticket that is not closed as Expired or FRAUD, it shows three rows: Required pay-in until a deposit is recorded (then Original pay-in), Watcher detected, and Clean payout. When the ticket closes as Expired or FRAUD, the block switches to Payment window: Closed, Received before lock, and Output estimate, and the content blurs. The one-time inlet and the locked clean wallet keep their own blocks.
+The order page is the reference for everything after launch. Its header carries the current state and whether the deposit gate is still open. The summary block below follows that state. On a ticket that is not closed as Expired or FRAUD, it shows three rows: Required pay-in while the ticket is still in the pending state, then Original pay-in once it leaves pending, followed by Watcher detected and Clean payout. A partial deposit already appears under Watcher detected while the first row still says Required pay-in; the ticket reaches Confirmed only when the total received meets the expected amount. When the ticket closes as Expired or FRAUD, the block switches to Payment window: Closed, Received before lock, and Output estimate, and the two main grids blur. After a ticket leaves pending, the deposit address and QR block is replaced by a status notice for the current state (or that payment is closed); the clean wallet block stays on the page, inside the blurred area when the ticket is closed.
 
 Two live blocks matter most during the wait:
 
@@ -33,15 +33,15 @@ Xuanxi shows one of a small set of states. They are worth reading literally.
 
 | Status | What it means on the order page |
 |---|---|
-| Awaiting Deposit | Ticket locked, one-time route issued, the gate is open for the exact amount. Nothing has been detected yet. |
-| Confirmed | The watcher detected the deposit and the network signal was accepted. Confirmations are counted on the page. |
+| Awaiting Deposit | Ticket locked, one-time route issued, the gate is open for the exact amount. A partial deposit can already appear under Watcher detected; the ticket stays in this state until the full expected amount has arrived. |
+| Confirmed | The total received has met the expected amount and the network signal was accepted. Confirmations are counted on the page. |
 | Processing | The payout cycle is running. For modes with scheduled output, this is where the payout schedule and parts apply. |
 | Completed | The payout is recorded as sent; when a payout hash is present, the Payout transaction field shows it with its explorer link. |
 | Failed | The order did not run to completion. Check the page details before doing anything else. |
 | Expired | The payment window closed. Do not send funds to the old address. Start a fresh order with a new one. |
 | FRAUD | Applied when the ticket has expired with a nonzero amount no larger than one tenth of the expected total. It shows the FRAUD label and no payout; both amounts are kept for review. |
 
-Two transitions deserve emphasis. Expired closes the deposit gate and the page warns against sending more, but it is not an instant wall: the watcher keeps an expired ticket under watch for a recovery window, a day by default, and a late transfer that lifts the received total to the expected amount can still confirm a standard-mode order; a provider-confirmed deposit can likewise repair a locally expired Flash order on refresh. Past that window the ticket stays closed, and the page's advice stands: start a fresh order with a new address instead of topping up the old one. Completed means the payout is recorded as sent, and a recorded hash lets you open the transaction; it does not mean a third party has accepted the coins, and exchange-side scoring happens on the exchange's clock, not the order page's.
+Two transitions deserve emphasis. Expired closes the ticket on screen, and starting a fresh order is the recovery path. The watchers do keep looking at recently expired standard-mode tickets for about a day by default (fraud-flagged orders excluded), but only for transfers that were already on-chain inside the original payment window plus a short five-minute grace: a transfer broadcast near the deadline can reach its confirmation count after expiry and still complete the funding. A new transfer sent to the address after that grace has passed is skipped by the watchers, even if it lands inside the day-long rescan window. For Flash orders, the provider's status settles the ticket on sync instead of this watcher loop. Completed means the payout is recorded as sent, and a recorded hash lets you open the transaction; it does not mean a third party has accepted the coins, and exchange-side scoring happens on the exchange's clock, not the order page's.
 
 ## How to verify the payout yourself
 

@@ -29,7 +29,7 @@ USDC lives on fewer chains than USDT. On December 28, 2026, the public route lis
 Two practical notes follow from the list:
 
 - **Entry and payout can sit on different networks.** A USDC order can enter from one chain and pay out on another, and the form makes you pick both sides. The payout wallet has to be an address on the payout side, not the entry side.
-- **Fees and settling time belong to the networks you picked, not to the word USDC.** Moving on Base is not priced like Ethereum mainnet, and Solana confirms on a different clock. The form's estimate reflects the pair you chose.
+- **Charges and the ETA line follow the route you picked, not the word USDC.** Network charges follow the payout network type: Tron has its own network charge, and other networks use the EVM network setting. Switching the route, to another chain or another asset route, adds the route charge, and Flash prices its fee from the live receive quote. The form's ETA line is the mode's timing band, not a per-network confirmation quote.
 
 ![Diagram: USDC route checks in order: token version, entry network, payout network, route list, locked review, one-time deposit address and exact amount, payout with a trackable order ID.](assets/usdc-route-checks.svg)
 
