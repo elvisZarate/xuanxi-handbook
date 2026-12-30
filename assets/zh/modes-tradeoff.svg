@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
   <title id="title">旋洗三种洗法在一条时间线上的对比：闪洗最快、单笔出款；稳洗跨 1 到 3 小时；深度匿踪跨 6 到 24 小时；两个慢档都可能分段出款</title>
-  <desc id="desc">洗法时间条形图：闪洗最短；稳洗是一到三小时；深度匿踪是六到二十四小时；两个慢档的条形都画成了分段。条形仅示意，估算以订单表单为准。</desc>
+  <desc id="desc">洗法时间条形图：闪洗最短；稳洗是一到三小时；深度匿踪是六到二十四小时；两个慢档的条形都画成了分段。条形仅示意，各档时间以表单印出的区间为准。</desc>
   <defs>
     <style>
       .t-title { font: 700 25px 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
@@ -52,5 +52,5 @@
 
   <rect x="32" y="372" width="1056" height="42" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="50" y="398" class="noteb">等待买到的：</text>
-  <text x="182" y="398" class="note">时间分离；两个慢档的出款都可能分成几段。条形仅示意，估算以表单对你这一单的报价为准。</text>
+  <text x="182" y="398" class="note">时间分离；两个慢档的出款都可能分成几段。条形仅示意，各档时间以表单印出的区间为准。</text>
 </svg>

@@ -41,7 +41,7 @@ Speed and separation pull in opposite directions. Xuanxi exposes that tradeoff a
 - **Balanced** sits in the middle, with a window of one to three hours and a moderate separation profile.
 - **Undetectable** is the long route, six to twenty-four hours, built around a delayed payout that can arrive in several parts.
 
-The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and can split it into several parts, which makes a simple timing match between deposit and payout harder to draw. The form shows each mode's timing band (Fastest, 1-3 hours, 6-24 hours), not a promise for every order, and actual arrival depends on the selected route and the state of the networks. If the form withholds a mode, it is Flash: the fast route is switched off for that pair, or the pair is same-route. Balanced and Undetectable remain selectable.
+The mode is picked before you send, and the wait comes with it. A longer profile spreads the payout over time and can split it into several parts, which makes a simple timing match between deposit and payout harder to draw. The form shows each mode's timing band (Fastest, 1-3 hours, 6-24 hours), not a promise for every order, and actual arrival depends on the selected route and the state of the networks. If the form withholds a mode, it is Flash: Flash is a service-wide switch, and it does not take same-route pairs. Balanced and Undetectable remain selectable.
 
 ## How to judge a stablecoin mixer in one pass
 
@@ -56,7 +56,7 @@ The category rewards loud promises. Judge the opposite: what the service shows y
 
 ## Where Xuanxi fits
 
-Xuanxi handles two assets, USDT and USDC, across the networks listed in its form. The order flow is accountless: no sign-up, no identity verification, no KYC step. On clearnet the form passes a Cloudflare Turnstile bot check before an order can be submitted; the Tor onion mirror skips that check. The order ID is the only key, and [Find Order](https://xuanxi.app/order-search) is where it is used; paste the ID from the created order and follow the status timeline. The mirror is published in the site footer for readers who prefer that route.
+Xuanxi handles two assets, USDT and USDC, across the networks listed in its form. The order flow is accountless: no sign-up, no identity verification, no KYC step. On clearnet the form passes a Cloudflare Turnstile bot check before an order can be submitted; the Tor onion mirror skips that check. The order ID is the only key, and [Find Order](https://xuanxi.app/order-search) is where it is used; paste the ID from the created order and follow the status timeline. For readers who prefer that route, an .onion button in the site header copies the mirror address.
 
 The stated privacy policy is "No logs", and the site repeats a sharper version of the same positioning: no blind sends, no dirty payout, no reused trail. Read those as the service's own commitments, written by the operator. What can be checked in one pass is the machinery around them: one-time addresses, locked routes, exact amounts, itemized fees, and a status page. The Hard rules section states that deposits sent wrong are not repaired by hand and that no manual override exists; treat those as the operator's stated policy, since the service's internal tools are not observable from outside. The full flow sits in the service guide.
 
@@ -84,5 +84,6 @@ If you want to see the flow for yourself, read [the service guide](https://xuanx
 - [USDT mixer modes explained](usdt-mixer-modes-explained.md): Flash, Balanced, and Undetectable compared, and which wait buys what.
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): order IDs, statuses, payout parts, and how to verify a payout on-chain.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): the hard rules of a mixer order and what cannot be fixed afterward.
+- License: the handbook text is published under CC BY 4.0; see LICENSE.
 
 Maintained by the Xuanxi team. Last reviewed: December 30, 2026.

@@ -20,7 +20,7 @@ Network confirmations run their own clock, separate from the mode. Most USDT tra
 
 A few details sit behind the table:
 
-- **Flash needs a different payout route or asset.** The fastest profile is built for moving across routes, not for returning the same asset on the same network. A same-route order is expected to use Balanced or Undetectable, and the form will not offer Flash where the fast route is unavailable.
+- **Flash needs a different payout route or asset.** The fastest profile is built for moving across routes, not for returning the same asset on the same network; on a same-route pair the form shows its own warning and does not let Flash through. Flash can also be switched off for the whole service. Balanced and Undetectable stay available either way.
 - **Balanced is the site's named default route.** The service copy calls it the default clean route, and on waiting time it sits between Flash and Undetectable. The form itself opens on Flash whenever Flash is available and falls back to Balanced when it is not.
 - **Undetectable is the longest.** Six to twenty-four hours is the timeline shown in the form, and the mode is described as a multi-part delayed flow. When the selected mode uses scheduled output, the order page shows the payout schedule and how many parts the payout has.
 
@@ -44,7 +44,7 @@ What the wait does not buy is invisibility. The deposit is still on the chain, t
 
 Three questions, in order.
 
-1. **Does the route allow the mode you want?** Flash is only selectable when the fast route is active for the pair you chose. If the form does not offer it, the route does not support it today.
+1. **Is Flash available for this order?** Flash is the only mode that can be missing: the service can turn it off globally, and same-route orders are not served by it. The other two modes remain on the list.
 2. **What is the cost of waiting for this transfer?** A sale you need to settle today has a different time budget than a balance you are repositioning. Flash is for the first case; Balanced is the middle; Undetectable is for transfers where the separation matters more than the clock.
 3. **Is there an amount split you can live with?** Both slower modes can pay out in parts. If a counterparty expects one exact incoming transfer, that shape will matter to them, and it will show on the order page as the payout schedule.
 

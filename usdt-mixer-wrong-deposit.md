@@ -10,7 +10,7 @@ That design is the product. A single-use deposit address, an exact figure to sen
 
 ## The four user-side failures
 
-The hard-rules page lists four errors and assigns them to the user: wrong network, wrong asset, wrong amount, wrong payout address. Each behaves differently on-chain, and none is repaired by hand.
+The Hard rules section lists four errors and assigns them to the user: wrong network, wrong asset, wrong amount, wrong payout address. Each behaves differently on-chain, and none is repaired by hand.
 
 **Wrong network.** The one-time address belongs to one network. A transfer of the same ticker on another chain does not arrive there in any way the order can use. The tokens stay on the chain you actually used, at the address you sent them to. An address format check would not have saved you: EVM networks share formats, so a valid-looking address proves very little.
 
