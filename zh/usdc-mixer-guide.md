@@ -71,4 +71,4 @@ USDC 混币已经不算边角案例。[Elliptic 关于稳定币混币的报告](
 
 English edition: [USDC mixing guide](../usdc-mixer-guide.md)
 
-旋洗团队出品，2026 年 12 月 29 日复核。
+旋洗团队出品，2026 年 12 月 30 日复核。

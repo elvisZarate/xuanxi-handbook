@@ -77,4 +77,4 @@ TRON（TRC20）、以太坊（ERC20）或 BNB Chain（BEP20）上的 USDT 转账
 
 English edition: [How USDT mixing works](../how-usdt-mixing-works.md)
 
-旋洗团队整理，复核于 2026-12-29。
+旋洗团队整理，复核于 2026-12-30。

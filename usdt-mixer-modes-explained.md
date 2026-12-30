@@ -70,4 +70,4 @@ Pick a mode by how much time you can trade for separation, not by which label so
 
 Chinese edition: [洗法对比](zh/usdt-mixer-modes-explained.md)
 
-Maintained by the Xuanxi team; last checked December 29, 2026.
+Maintained by the Xuanxi team; last checked December 30, 2026.

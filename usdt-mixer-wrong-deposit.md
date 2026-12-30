@@ -24,15 +24,15 @@ For all four, the published rule is the same: it is a user-side failure, broken 
 
 ## Expired and far short: the FRAUD label
 
-One case sits apart from the rest. When the payment window closes with no more than a tenth of the expected amount received, the service labels the order FRAUD. The page headline reads "Deliberate underpayment detected." and the line under it says "This order is closed and no payout will be issued. The expected and received amounts were recorded for review."; the payout block is disabled. A larger partial payment on an expired ticket is flagged for review instead of FRAUD.
+One case sits apart from the rest. When the payment window closes with a positive amount no greater than a tenth of the expected total received, the service labels the order FRAUD; an expired ticket that received nothing stays a plain Expired. The page headline reads "Deliberate underpayment detected." and the line under it says "This order is closed and no payout will be issued. The expected and received amounts were recorded for review."; the payout block is disabled. A larger partial payment on an expired ticket is flagged for internal review instead of FRAUD; the public ticket page still shows Expired.
 
-The word "deliberate" is the page's headline, not a finding of intent: the trigger is a risk rule for expired tickets that arrived with a tenth or less of the expected total. For the person who simply underpaid, the outcome on a FRAUD ticket is the same: no payout, no manual repair. Read the exact amount twice.
+The word "deliberate" is the page's headline, not a finding of intent: the trigger is a risk rule for expired tickets that arrived with a positive amount of at most one tenth of the expected total. For the person who simply underpaid, the outcome on a FRAUD ticket is the same: no payout, no manual repair. Read the exact amount twice.
 
-## The expired window is final for that ticket
+## What happens when the window expires
 
-Every order gets a payment window: the one-time address stays reserved only for a set stretch of time. Once that window closes before the deposit is detected, the order moves to Expired, the deposit gate closes, and the page tells you not to send funds to the expired ticket. The address is locked and dead for that order.
+Every order gets a payment window: the one-time address stays reserved only for a set stretch of time. Once the window closes while the order is not fully funded (after a short grace period), the order moves to Expired, the deposit gate closes, and the page warns you off sending funds to the expired ticket. A partial payment does not keep the ticket open.
 
-The recovery path is not to top up the old address. It is to start a new order, verify the route again, and send only to the new one-time address. The rule that catches people is the second transfer: a late payment to an expired address is not matched to the closed order, and the same "may remain on the one-time address" language applies.
+The recovery path is not to top up the old address. It is to start a new order, verify the route again, and send only to the new one-time address. The rule that catches people is the second transfer: a late payment can miss the order entirely, and the same "may remain on the one-time address" language applies. Mechanically, expiry is not always a hard wall: the watcher keeps scanning an expired non-Fraud ticket for a recovery window, roughly a day by default, so a late payment that tops the ticket up to the expected total can still confirm a standard-mode order; for Flash orders the provider's status is authoritative, and a provider-confirmed deposit repairs a locally expired order on refresh. Neither makes a late send a recovery plan; the page's instruction stands.
 
 ![The Xuanxi service guide hard rules section: paid means locked, the machine executes the order as created, and wrong network, asset, amount or payout address is user-side failure.](assets/service-guide.png)
 
@@ -73,4 +73,4 @@ Before the deposit, read the five fields out loud: asset, entry network, payout 
 
 Chinese edition: [错付与过期](zh/usdt-mixer-wrong-deposit.md)
 
-Xuanxi team note, December 29, 2026. Re-checked against the live site.
+Xuanxi team note, December 30, 2026. Re-checked against the live site.

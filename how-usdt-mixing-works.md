@@ -76,4 +76,4 @@ The order flow above is the part worth judging in any service: what is locked, w
 
 Chinese edition: [USDT 混币原理](zh/how-usdt-mixing-works.md)
 
-A Xuanxi team page. Last updated December 29, 2026.
+A Xuanxi team page. Last updated December 30, 2026.

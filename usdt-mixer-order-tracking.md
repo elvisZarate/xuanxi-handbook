@@ -39,9 +39,9 @@ Xuanxi shows one of a small set of states. They are worth reading literally.
 | Completed | The payout is recorded as sent; when a payout hash is present, the Payout transaction field shows it with its explorer link. |
 | Failed | The order did not run to completion. Check the page details before doing anything else. |
 | Expired | The payment window closed. Do not send funds to the old address. Start a fresh order with a new one. |
-| FRAUD | Applied when the ticket has expired with at most a tenth of the expected total received. It shows the FRAUD label and no payout; both amounts are kept for review. |
+| FRAUD | Applied when the ticket has expired with a nonzero amount no larger than one tenth of the expected total. It shows the FRAUD label and no payout; both amounts are kept for review. |
 
-Two transitions deserve emphasis. Expired is final for that ticket: the one-time address is dead and sending to it afterward does not revive the order. Completed means the payout is recorded as sent, and a recorded hash lets you open the transaction; it does not mean a third party has accepted the coins, and exchange-side scoring happens on the exchange's clock, not the order page's.
+Two transitions deserve emphasis. Expired closes the deposit gate and the page warns against sending more, but it is not an instant wall: the watcher keeps an expired ticket under watch for a recovery window, a day by default, and a late transfer that lifts the received total to the expected amount can still confirm a standard-mode order; a provider-confirmed deposit can likewise repair a locally expired Flash order on refresh. Past that window the ticket stays closed, and the page's advice stands: start a fresh order with a new address instead of topping up the old one. Completed means the payout is recorded as sent, and a recorded hash lets you open the transaction; it does not mean a third party has accepted the coins, and exchange-side scoring happens on the exchange's clock, not the order page's.
 
 ## How to verify the payout yourself
 
@@ -49,7 +49,7 @@ A payout is proven by a transaction, not by a screenshot. A transfer screen is j
 
 Verification is therefore a checklist, not a glance:
 
-1. **Open the transaction on the explorer of the payout network.** The order page links to an explorer on the networks it maps: Tron, Ethereum, BSC, Polygon, Arbitrum, Avalanche, Optimism, Base, Celo, Solana, TON, and Aptos. Algorand is listed for USDC, yet the page carries no explorer link for it; paste the hash into an Algorand explorer yourself. A hash pasted into the wrong chain's explorer will simply not resolve.
+1. **Open the transaction on the explorer of the payout network.** Of the 12 networks in the route list, the order page links to an explorer for 11: Tron, Ethereum, BSC, Polygon, Arbitrum, Avalanche, Optimism, Base, Solana, TON, and Aptos. Algorand is listed for USDC, yet the page carries no explorer link for it; paste the hash into an Algorand explorer yourself. A hash pasted into the wrong chain's explorer will simply not resolve.
 2. **Check the token.** The payout should be the asset you selected, in its correct form on that network.
 3. **Check the recipient.** The destination on the transaction should equal the locked payout wallet you entered, character for character. After launch the route cannot edit it; your job is to confirm it was right at launch.
 4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the deduction the page records: a single service charge line for Flash; a privacy charge, a network charge, and, when the route crosses chains, an execution charge for the slower modes.
@@ -62,7 +62,7 @@ If you received the payout into an address you plan to use with an exchange, rem
 
 An expired window is not repaired manually. The published rules say so: a deposit that misses the network, asset, amount, or payout address counts as user-side, broken deposits are not repaired by hand, and unmatched funds can sit on the one-time address. What the service's internal tools can do behind the page is not observable from outside. Before creating a second order, look up the first by its order ID, so you do not double-send while the first is still alive.
 
-The order console is also where a stuck question gets answered without support: the page shows what the watcher saw and what was required. If an expired ticket received a tenth or less of the expected amount, it is labelled FRAUD and no payout will come. Next steps for those cases are covered in the companion piece on wrong deposits and expired windows. [The service guide](https://xuanxi.app/service) holds the full rule list.
+The order console is also where a stuck question gets answered without support: the page shows what the watcher saw and what was required. If an expired ticket received a nonzero amount up to one tenth of the expected amount, it is labelled FRAUD and no payout will come. Next steps for those cases are covered in the companion piece on wrong deposits and expired windows. [The service guide](https://xuanxi.app/service) holds the full rule list.
 
 ## Where Xuanxi fits
 
@@ -80,4 +80,4 @@ Save the order ID the moment the order appears, verify the payout on the explore
 
 Chinese edition: [查单与出款核对](zh/usdt-mixer-order-tracking.md)
 
-Reviewed December 29, 2026 by the Xuanxi team.
+Reviewed December 30, 2026 by the Xuanxi team.

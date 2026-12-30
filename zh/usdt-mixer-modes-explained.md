@@ -71,4 +71,4 @@
 
 English edition: [USDT mixer modes explained](../usdt-mixer-modes-explained.md)
 
-旋洗团队供稿。最近复核 2026-12-29。
+旋洗团队供稿。最近复核 2026-12-30。

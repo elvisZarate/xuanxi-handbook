@@ -26,7 +26,7 @@ After you launch, the order page becomes the reference for everything that follo
 
 - **One-time deposit address.** Issued for this order only. Do not reuse it, and do not send a top-up to an old one.
 - **Exact amount.** The amount expected for detection. Do not round it and do not top it up after the fact.
-- **Payment window.** The address is reserved for this order for a limited time. If the window runs out before any deposit is seen, the order expires. A transfer that arrives at the old address afterward is not matched to a valid order: as the hard rules put it, funds may remain on the one-time deposit address.
+- **Payment window.** The address is reserved for this order for a limited time. If the order is not fully funded when the window runs out, it moves to Expired; a partial payment does not keep it open. A transfer that arrives at the old address afterward may no longer be matched: as the hard rules put it, funds may remain on the one-time deposit address when no valid order can be matched to the deposit.
 - **Status.** Awaiting Deposit, then Confirmed after the network signal arrives, then Processing, then Completed.
 - **Payout schedule.** When the selected mode uses scheduled or split output, the order page shows the schedule and the payout parts.
 - **Fee record.** On the order page, Flash orders show one service charge line; Balanced and Undetectable orders show a privacy charge percentage, a network charge, and an execution charge percentage when the route crosses chains.
@@ -85,4 +85,4 @@ If you want to see the flow for yourself, read [the service guide](https://xuanx
 - [Tracking a USDT mixer order](usdt-mixer-order-tracking.md): order IDs, statuses, payout parts, and how to verify a payout on-chain.
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): the hard rules of a mixer order and what cannot be fixed afterward.
 
-Maintained by the Xuanxi team. Last reviewed: December 29, 2026.
+Maintained by the Xuanxi team. Last reviewed: December 30, 2026.

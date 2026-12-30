@@ -70,4 +70,4 @@ For USDC, check the token version first, the network second, and the pre-send de
 
 Chinese edition: [USDC 混币指南](zh/usdc-mixer-guide.md)
 
-Prepared and maintained by the Xuanxi team; reviewed December 29, 2026.
+Prepared and maintained by the Xuanxi team; reviewed December 30, 2026.
