@@ -20,7 +20,7 @@
   <rect x="0" y="0" width="1120" height="470" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <text x="36" y="50" class="t-title">一笔旋洗订单：钱动之前锁死什么</text>
-  <text x="36" y="76" class="t-sub">路线和金额先定死，核对页都会列出。入金地址和付款窗口在开单后出现，此后订单里的任何东西都不再改。</text>
+  <text x="36" y="76" class="t-sub">路线和金额先定死，核对页都会列出。入金地址和付款窗口在开单后出现，开单后洗单页不提供修改入口。</text>
 
   <!-- Stage 1 -->
   <rect x="32" y="102" width="196" height="222" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -86,7 +86,7 @@
   <rect x="32" y="348" width="1056" height="88" rx="12" fill="#ecfccb" stroke="#84cc16" stroke-width="1.5"/>
   <text x="52" y="378" class="bar">洗单号：追踪钥匙</text>
   <text x="52" y="400" class="bar2">由你保管；打开洗单页和状态时间线：等入金 → 已命中 → 清洗中 → 已出款。</text>
-  <text x="52" y="420" class="bar2">免账号、不注册、不验证。开单后，路线、钱包、金额和洗法保持锁定。</text>
+  <text x="52" y="420" class="bar2">免账号、不注册、无 KYC；clearnet 表单要过 Turnstile 人机校验，onion 镜像跳过。开单后，路线、钱包、金额和洗法保持锁定。</text>
   <g stroke="#65a30d" stroke-width="1.5" stroke-dasharray="5 5">
     <line x1="130" y1="324" x2="130" y2="348"/>
     <line x1="354" y1="324" x2="354" y2="348"/>

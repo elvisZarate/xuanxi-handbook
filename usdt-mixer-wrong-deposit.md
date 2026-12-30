@@ -1,6 +1,6 @@
 # Wrong Amount, Wrong Network, Expired Window: What a Mixer Order Can and Cannot Fix
 
-There is exactly one moment when a mixer order can still be edited: before you launch it. After that, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its rules page reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) spells out the consequences. Read them before you need them. The Xuanxi team writes this page about its own rules; take it as the service speaking for itself.
+In the public flow there is only one moment when you can still change a mixer order: before you launch it. From launch on, the site states, the machine executes the order as created. Xuanxi publishes that as a hard rule, and the rest of its Hard rules section reads like the manual for everything that can go wrong at the deposit step: a wrong network, a wrong asset, a rounded amount, a typo in the payout wallet, a payment that arrives after the window closes. [Xuanxi](https://xuanxi.app/) spells out the consequences. Read them before you need them. The Xuanxi team writes this page about its own rules; take it as the service speaking for itself.
 
 ## Paid means locked
 
@@ -16,17 +16,17 @@ The hard-rules page lists four errors and assigns them to the user: wrong networ
 
 **Wrong asset.** USDT and USDC are different tokens, and a USDC transfer to a USDT order's address is a wrong asset even when the dollar value matches. USDT itself exists as several tokens on different chains; the form makes you pick the network for a reason.
 
-**Wrong amount.** The order expects an exact amount for detection, and the site warns against rounding it. Sending less leaves the order short; sending more does not make the payout larger; either way the amount no longer matches the order. A top-up transfer after the first one does not silently fix an underpayment either, because the order is built around one exact deposit.
+**Wrong amount.** The order expects an exact amount for detection, and the site warns against rounding it. The watcher adds up every transfer that reaches the one-time address. Sending less leaves the order short, but a top-up that arrives before the window closes can bring the total to the expected amount and complete the order: a second transfer is a race against the expiry time, not a repair after it. Sending more does not make the payout larger: the payout amount was fixed at launch from the expected amount, and once the expected total or more has arrived the order is funded, with the excess adding nothing to the payout.
 
 **Wrong payout address.** The wallet you enter is locked with the route. If it belongs to the wrong network, is mistyped, or is not yours, the payout still goes there. A locked route protects you from drift after launch. It cannot verify that you typed the destination correctly.
 
-For all four, the published rule is the same: it is a user-side failure, broken deposits are not manually repaired, and a transfer that cannot be matched to a valid order may simply remain on the one-time deposit address. The site adds that it does not manually move failed deposits. That last sentence is the honest version of "we cannot help": there is no support desk with a reverse button, and a service that quietly offers one for a fee is describing a different and riskier process.
+For all four, the published rule is the same: it is a user-side failure, broken deposits are not manually repaired, and a transfer that cannot be matched to a valid order may simply remain on the one-time deposit address. The site adds that it does not manually move failed deposits. Read those lines as the operator's stated policy: whether the operator's own staff ever step into an order behind the page is not something an outside reader can check. In the public flow there is no support desk with a reverse button, and a service that quietly offers one for a fee is describing a different and riskier process.
 
-## Deliberate underpayment closes the order
+## Expired and far short: the FRAUD label
 
-One case sits apart from the rest. When the service detects a deliberately incorrect payment amount, the order is closed as rejected and no payout is issued. The order page explains that the expected and received amounts were recorded for review. The state is labelled FRAUD on the page, and the payout block is disabled.
+One case sits apart from the rest. When the payment window closes with no more than a tenth of the expected amount received, the service labels the order FRAUD. The page headline reads "Deliberate underpayment detected." and the line under it says "This order is closed and no payout will be issued. The expected and received amounts were recorded for review."; the payout block is disabled. A larger partial payment on an expired ticket is flagged for review instead of FRAUD.
 
-The distinction between a mistake and a deliberate short payment matters to the operator. For the person who made the mistake, the outcome is the same: no payout, no manual repair. Read the exact amount twice.
+The word "deliberate" is the page's headline, not a finding of intent: the trigger is a risk rule for expired tickets that arrived with a tenth or less of the expected total. For the person who simply underpaid, the outcome on a FRAUD ticket is the same: no payout, no manual repair. Read the exact amount twice.
 
 ## The expired window is final for that ticket
 
@@ -53,7 +53,7 @@ If the money landed somewhere you do not control, such as a smart contract or a 
 
 ## Why the rules are this strict
 
-It is fair to ask why a service would not simply correct an honest mistake. The answer is in the same hard-rules page: the order executes as created, automatically. The one-time address and exact amount are what let a watcher match a deposit to one order without asking anyone anything; the lock on payout details is what lets the payout run without a second review. Manual exceptions would put a human back in the middle of a flow whose main promise is that no human touches it.
+It is fair to ask why a service would not simply correct an honest mistake. The answer it gives is in the same Hard rules section: the machine executes the order as created. The one-time address and exact amount are what let a watcher match a deposit to one order without asking anyone anything; the lock on payout details is what lets the payout run without a second review. The published rules present manual exceptions as the thing that would put a human back in the middle of the flow; whether internal operations ever step in is not observable from outside.
 
 Read the hard rules as the architecture, not as a threat. Every automated order flow you will meet in this category carries a version of the same constraints; some print them, and some let you find out after the fact. [The service guide](https://xuanxi.app/service) states Xuanxi's version in full.
 
