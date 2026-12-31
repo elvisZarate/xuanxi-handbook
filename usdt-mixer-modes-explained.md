@@ -8,7 +8,7 @@ A USDT transfer on TRON, Ethereum, or BNB Chain is public from the first confirm
 
 That is the tradeoff in one sentence. Every hour of waiting sits against the value of time, and every extra part sits against the simplicity of one transfer. The mode you pick before sending is where you price that tradeoff.
 
-Network confirmations run their own clock, separate from the mode. Most USDT transfers settle within seconds to a few minutes depending on the chain, with Ethereum the slow one at roughly thirteen minutes to finality, as [an explainer on USDT transfer times](https://www.plasma.org/learn/usdt-transfer-time) lays out. Exchanges add their own wait on top. A mode extends that clock on purpose; it does not replace it.
+Network confirmations run their own clock, separate from the mode. Most USDT transfers settle within seconds to a few minutes depending on the chain, with Ethereum the slow one at roughly thirteen minutes to finality, as [Plasma's own explainer on USDT transfer times](https://www.plasma.org/learn/usdt-transfer-time) lays out. Exchanges add their own wait on top. A mode extends that clock on purpose; it does not replace it.
 
 ## The three modes at a glance
 
@@ -54,11 +54,11 @@ One rule survives every choice: the mode locks at launch. You cannot lengthen a 
 
 Search for a fast mixer and you will meet pages that promise instant mixing. Read them as fastest available profile, not zero seconds. A deposit has to confirm on its network, the service has to detect it, and the payout has to confirm on its own chain. That clock runs before any wait a mode adds. What Flash adds is a live receive estimate and the shortest separation the service offers, with a different payout route or asset underneath. That is a real speed advantage. It is not an instant one.
 
-## Where Xuanxi fits
+## The three modes on Xuanxi's form
 
 Xuanxi exposes the same three modes on its order form, with timing shown next to each: Fastest, 1-3 hours, and 6-24 hours. The mode sits in the review step next to the amount, the fees, and the payout wallet, and the whole route locks when the order launches. No account is involved: the order ID and the one-time deposit address are the only things you need to keep. [The service guide](https://xuanxi.app/service) collects the mode table, the order page fields, and the rule list in one place.
 
-## The decision rule
+## Weighing wait against separation
 
 Pick a mode by how much time you can trade for separation, not by which label sounds strongest. A long mode on a route that does not support it is not selectable; a fast mode on an order that needed separation buys nothing. The form shows both sides of that trade before money moves, and that is the moment to use it.
 
@@ -70,4 +70,4 @@ Pick a mode by how much time you can trade for separation, not by which label so
 
 Chinese edition: [洗法对比](zh/usdt-mixer-modes-explained.md)
 
-Maintained by the Xuanxi team; last checked December 30, 2026.
+Maintained by the Xuanxi team; last checked December 31, 2026.

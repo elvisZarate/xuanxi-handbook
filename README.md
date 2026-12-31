@@ -20,7 +20,7 @@ Xuanxi makes that visible in one place. The order form asks for six decisions, i
 
 Mixer landing pages tend to talk about what happens after the money moves. The useful part is what you can read before it does.
 
-The review block on the form shows the locked route, the amount to send, the estimated receive, and the total fees with their parts. Flash quotes a single flash fee and the route's limits. Balanced and Undetectable break the deduction into privacy, network, and, when the two networks differ, route charges. The numbers depend on the selected route and mode and are shown by the form at the moment of the order, not printed in this article.
+The review block on the form shows the locked route, the amount to send, the estimated receive, and the total fees with their parts. Flash quotes a single flash fee and the route's limits. Balanced and Undetectable break the deduction into privacy, network, and, when the route changes to another chain or asset route, route charges. The numbers depend on the selected route and mode and are shown by the form at the moment of the order, not printed in this article.
 
 After you launch, the order page becomes the reference for everything that follows:
 
@@ -29,7 +29,7 @@ After you launch, the order page becomes the reference for everything that follo
 - **Payment window.** The address is reserved for this order for a limited time. If the order is not fully funded when the window runs out, it moves to Expired; a partial payment does not keep it open. One exception: an order that expires with more than zero and at most a tenth of the expected amount received is labelled FRAUD and no payout is issued. A transfer that arrives at the old address afterward may no longer be matched: as the hard rules put it, funds may remain on the one-time deposit address when no valid order can be matched to the deposit.
 - **Status.** Awaiting Deposit, then Confirmed after the network signal arrives, then Processing, then Completed.
 - **Payout schedule.** When the selected mode uses scheduled or split output, the order page shows the schedule and the payout parts.
-- **Fee record.** On the order page, Flash orders show one service charge line; Balanced and Undetectable orders show a privacy charge percentage, a network charge, and an execution charge percentage when the route crosses chains.
+- **Fee record.** On the order page, Flash orders show one service charge line; Balanced and Undetectable orders show a privacy charge percentage, a network charge, and an execution charge percentage when the route changes to another chain or asset route.
 
 The rule behind all of this is short: the order executes exactly as created. Miss the network, the asset, the amount, or the payout address, and it counts against you. Repair by hand is not part of the flow, and an unmatched transfer can simply stay where it landed.
 
@@ -50,7 +50,7 @@ The category rewards loud promises. Judge the opposite: what the service shows y
 1. **Both sides of the route are on screen.** The asset, the entry network, the payout network, and the payout wallet should be chosen and visible together. If a service only asks for an amount and an address, you cannot see what route you are actually buying.
 2. **The route list is the authority.** The form should expose only routes that can run right now. Xuanxi puts it plainly: an unlisted route cannot be ordered. A dropdown is easier to keep honest than paragraph copy.
 3. **One-time address, exact amount, window.** A deposit address that belongs to one order, an exact amount that is not rounded, and an expiry window. Any service that accepts loose amounts without a window cannot detect or reject misses properly, whatever its marketing says.
-4. **Fee math before you send.** The review should break the deduction into named parts, not print one blended percentage. On Xuanxi, Flash shows a single flash fee with the route limits; Balanced and Undetectable show privacy and network charges, plus a route charge when the chains differ, summed into the total fees line.
+4. **Fee math before you send.** The review should break the deduction into named parts, not print one blended percentage. On Xuanxi, Flash shows a single flash fee with the route limits; Balanced and Undetectable show privacy and network charges, plus a route charge when the route changes to another chain or asset route, summed into the total fees line.
 5. **A locked order.** Once launched, the route, wallet, amount, and mode should stop being editable. A service that lets details drift after payment introduces an operator-side risk you cannot observe.
 6. **Order ID tracking and written rules.** An order ID should resolve to a live page with real states, and the service should publish what it will not fix. On Xuanxi the order page shows the recorded payout transaction and, where the network is mapped, links to an explorer; the Hard rules section says plainly which mistakes are final.
 
@@ -60,7 +60,7 @@ Xuanxi handles two assets, USDT and USDC, across the networks listed in its form
 
 The stated privacy policy is "No logs", and the site repeats a sharper version of the same positioning: no blind sends, no dirty payout, no reused trail. Read those as the service's own commitments, written by the operator. What can be checked in one pass is the machinery around them: one-time addresses, locked routes, exact amounts, itemized fees, and a status page. The Hard rules section states that deposits sent wrong are not repaired by hand and that no manual override exists; treat those as the operator's stated policy, since the service's internal tools are not observable from outside. The full flow sits in the service guide.
 
-The category is now large enough to attract attention. [Elliptic's December 2026 report](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million in stablecoins going straight into smart-contract mixers and shielded wallets between February and August 2026, and read the flow as a compliance gap rather than a footnote. That attention applies to users too.
+The category is now large enough to attract attention. [Elliptic's December 2026 report](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million in stablecoins going straight into smart-contract mixers and shielded wallets between February and August 2026, and read the flow as a compliance gap rather than a footnote. The same report cautions that blocking every stablecoin with privacy-service exposure may go too far, because most of it is legitimate; it puts incoming illicit exposure for shielded wallets under 0.4% across that window, so those flows currently appear mostly licit. That attention applies to users too.
 
 ## The risks no service removes
 
@@ -86,4 +86,4 @@ If you want to see the flow for yourself, read [the service guide](https://xuanx
 - [Wrong amount, wrong network, expired window](usdt-mixer-wrong-deposit.md): the hard rules of a mixer order and what cannot be fixed afterward.
 - License: the handbook text is published under CC BY 4.0; see LICENSE.
 
-Maintained by the Xuanxi team. Last reviewed: December 30, 2026.
+Maintained by the Xuanxi team. Last reviewed: December 31, 2026.

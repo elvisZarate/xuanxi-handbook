@@ -57,11 +57,11 @@ It is fair to ask why a service would not simply correct an honest mistake. The 
 
 Read the hard rules as the architecture, not as a threat. Every automated order flow you will meet in this category carries a version of the same constraints; some print them, and some let you find out after the fact. [The service guide](https://xuanxi.app/service) states Xuanxi's version in full.
 
-## Where Xuanxi fits
+## Xuanxi's published rules
 
 Xuanxi publishes the four user-side failures, the no-manual-repair rule, the FRAUD closure, and the expired-window warning on one page. The order page repeats the relevant part exactly when it matters: the expired ticket tells you not to send funds, and the underpaid one says no payout will be issued. Tracking lives in the order console: [Find Order](https://xuanxi.app/order-search) looks the order up by ID, and the hard rules say to use it before creating duplicates.
 
-## The decision rule
+## Read the fields before you send
 
 Before the deposit, read the five fields out loud: asset, entry network, payout network, payout wallet, exact amount. Then check the payment window. After the deposit, nothing about the order can change, so a minute of reading before you send is worth more than any recovery step after.
 
@@ -73,4 +73,4 @@ Before the deposit, read the five fields out loud: asset, entry network, payout 
 
 Chinese edition: [错付与过期](zh/usdt-mixer-wrong-deposit.md)
 
-Xuanxi team note, December 30, 2026. Re-checked against the live site.
+Xuanxi team note, December 31, 2026. Re-checked against the live site.

@@ -8,7 +8,7 @@ Circle issues USDC and describes it on [its official send page](https://www.usdc
 
 First, a USDC transfer on an Ethereum-style chain is a public record. The [ERC-20 standard](https://eips.ethereum.org/EIPS/eip-20) writes every movement as a transfer from one address to another, with an amount. Anyone can read it. The ledger shows a graph of wallets, not names, but the moment either end touches an exchange or a payment processor, identity joins the graph.
 
-Second, the issuer keeps administrative control over the token contract. Circle can block addresses and freeze tokens, as [an overview of stablecoin privacy from Coti](https://coti.io/blog/stablecoin-privacy/) notes. USDT has the same property, with a documented freeze and burn path. A mixer moves tokens between wallets. It does not take the issuer out of the token, and it cannot.
+Second, the issuer keeps administrative control over the token contract. Circle can block addresses and freeze tokens, as [Circle's own USDC Terms](https://www.circle.com/legal/usdc-terms) state. USDT has the same property, with a documented freeze and burn path. A mixer moves tokens between wallets. It does not take the issuer out of the token, and it cannot.
 
 ## The same ticker, different tokens
 
@@ -29,7 +29,7 @@ On the Xuanxi route list, USDC sits on fewer chains than USDT. The public list c
 Two practical notes follow from the list:
 
 - **Entry and payout can sit on different networks.** A USDC order can enter from one chain and pay out on another, and the form makes you pick both sides. The payout wallet has to be an address on the payout side, not the entry side.
-- **Charges and the ETA line follow the route you picked, not the word USDC.** Network charges follow the payout network type: Tron has its own network charge, and other networks use the EVM network setting. Switching the route, to another chain or another asset route, adds the route charge, and Flash prices its fee from the live receive quote. The form's ETA line is the mode's timing band, not a per-network confirmation quote.
+- **Charges and the ETA line follow the route you picked, not the word USDC.** The review prices network charges by payout network type: Tron shows its own network charge, and other networks show the EVM network setting. Switching the route, to another chain or another asset route, adds the route charge, and Flash prices its fee from the live receive quote. The form's ETA line is the mode's timing band, not a per-network confirmation quote.
 
 ![Diagram: USDC route checks in order: token version, entry network, payout network, route list, locked review, one-time deposit address and exact amount, payout with a trackable order ID.](assets/usdc-route-checks.svg)
 
@@ -41,10 +41,10 @@ The USDC-specific checks are short. Run them in this order, because each one ass
 2. **Match the payout wallet to the payout network.** Fresh address, correct chain, your own wallet. Do not reuse a payout address across orders or across services.
 3. **Read the route list, not the marketing copy.** Only routes the form offers can run. The list is the authoritative availability statement.
 4. **Check the one-time deposit address and the exact amount.** On Xuanxi every order carries its own deposit address, a specific figure to transfer, and an expiry window. Do not round the amount and do not send a second transfer to the first address after the window closes.
-5. **Read the fee parts before sending.** On Xuanxi the review shows the total fees with their parts: a single flash fee plus route limits under Flash, or, under the slower modes, privacy and network charges, with route added on cross-chain routes. A single blended percentage hides the parts that vary by route.
+5. **Read the fee parts before sending.** On Xuanxi the review shows the total fees with their parts: a single flash fee plus route limits under Flash, or, under the slower modes, privacy and network charges, with route added whenever the selected route differs. A single blended percentage hides the parts that vary by route.
 6. **Confirm the route is locked and the order is trackable.** After launch, the public form closes editing: the route, wallet, amount, and mode are frozen, and the order ID resolves to a status page: Awaiting Deposit, Confirmed, Processing, Completed. A recorded payout transaction links to an explorer on the networks the page maps; Algorand, one of the USDC routes, has no explorer link on the page.
 
-## Where Xuanxi fits
+## How Xuanxi handles USDC
 
 Xuanxi handles USDT and USDC on the same rails and the same rules. USDC orders run through the same three modes: Flash, the fastest profile with a live receive estimate; Balanced, one to three hours; and Undetectable, six to twenty-four hours with a multi-part delayed payout. Those are the timing bands shown in the form; actual arrival depends on the route you picked and current network conditions. The route is locked at launch, and an account is not required: no identity checks, no KYC. On clearnet the order form clears a Cloudflare Turnstile bot check before submit; the onion mirror skips it.
 
@@ -54,11 +54,11 @@ No honest service can sell USDC invisibility to its issuer, and none of the mech
 
 ## The market around USDC mixing
 
-USDC mixing is not a corner case anymore. [Elliptic's report on stablecoin mixing](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million sent directly to smart contract mixers and shielded wallets across February through August 2026, and noted the flow split across assets: Railgun took over $200 million in stablecoins, roughly evenly between USDT and USDC. Elliptic also notes that one smart contract service that screens deposits saw mostly centrally issued USDC.
+USDC mixing is not a corner case anymore. [Elliptic's report on stablecoin mixing](https://www.elliptic.co/insights/stablecoin-mixing/) counted over $380 million sent directly to smart contract mixers and shielded wallets across February through August 2026, and noted the flow split across assets: Railgun took over $200 million in stablecoins, roughly evenly between USDT and USDC. Elliptic also notes that one smart contract service that screens deposits saw mostly centrally issued USDC. The report adds its own limit to that reading: illicit exposure on shielded wallets stayed under 0.4% in the same months, so the flows currently appear mostly licit, and treating every stablecoin with privacy-service exposure as a red flag may go too far.
 
 The same data is a warning for readers: stablecoin flows are monitored at the asset level. Exchanges score incoming USDC, and an issuer can freeze an address on its list regardless of which service moved the coins. Mixing USDC changes who can connect the two ends of your own transfer. It does not change who watches USDC.
 
-## The decision rule
+## A USDC checklist before sending
 
 For USDC, check the token version first, the network second, and the pre-send details third. A service that shows you one-time deposit details, an exact amount, a locked route, and itemized fees before payment is giving you something to verify. Everything else is copy.
 
@@ -70,4 +70,4 @@ For USDC, check the token version first, the network second, and the pre-send de
 
 Chinese edition: [USDC 混币指南](zh/usdc-mixer-guide.md)
 
-Prepared and maintained by the Xuanxi team; reviewed December 30, 2026.
+Prepared and maintained by the Xuanxi team; reviewed December 31, 2026.

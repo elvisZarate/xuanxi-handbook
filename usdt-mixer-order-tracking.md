@@ -33,12 +33,12 @@ Xuanxi shows one of a small set of states. They are worth reading literally.
 
 | Status | What it means on the order page |
 |---|---|
-| Awaiting Deposit | Ticket locked, one-time route issued, the gate is open for the exact amount. A partial deposit can already appear under Watcher detected; the ticket stays in this state until the full expected amount has arrived. |
+| Awaiting Deposit | Ticket locked, one-time route issued, the gate is open for the exact amount. A partial deposit can already appear under Watcher detected; the ticket stays in this state until the full expected amount has arrived. The ticket header reads "Deposit gate open" while the order is in this state. |
 | Confirmed | The total received has met the expected amount and the network signal was accepted. Confirmations are counted on the page. |
 | Processing | The payout cycle is running. For modes with scheduled output, this is where the payout schedule and parts apply. |
 | Completed | The payout is recorded as sent; when a payout hash is present, the Payout transaction field shows it with its explorer link. |
 | Failed | The order did not run to completion. Check the page details before doing anything else. |
-| Expired | The payment window closed. Do not send funds to the old address. Start a fresh order with a new one. |
+| Expired | The payment window closed. Do not send funds to the old address. Start a fresh order with a new one. The ticket header reads "Ticket expired" in this state. |
 | FRAUD | Applied when the ticket has expired with a nonzero amount no larger than one tenth of the expected total. It shows the FRAUD label and no payout; both amounts are kept for review. |
 
 Two transitions deserve emphasis. Expired closes the ticket on screen, and starting a fresh order is the recovery path. The watchers do keep looking at recently expired standard-mode tickets for about a day by default (fraud-flagged orders excluded), but only for transfers that were already on-chain inside the original payment window plus a short five-minute grace: a transfer broadcast near the deadline can reach its confirmation count after expiry and still complete the funding. A new transfer sent to the address after that grace has passed is skipped by the watchers, even if it lands inside the day-long rescan window. For Flash orders, the provider's status settles the ticket on sync instead of this watcher loop. Completed means the payout is recorded as sent, and a recorded hash lets you open the transaction; it does not mean a third party has accepted the coins, and exchange-side scoring happens on the exchange's clock, not the order page's.
@@ -52,7 +52,7 @@ Verification is therefore a checklist, not a glance:
 1. **Open the transaction on the explorer of the payout network.** Of the 12 networks in the route list, the order page links to an explorer for 11: Tron, Ethereum, BSC, Polygon, Arbitrum, Avalanche, Optimism, Base, Solana, TON, and Aptos. Algorand is listed for USDC, yet the page carries no explorer link for it; paste the hash into an Algorand explorer yourself. A hash pasted into the wrong chain's explorer will simply not resolve.
 2. **Check the token.** The payout should be the asset you selected, in its correct form on that network.
 3. **Check the recipient.** The destination on the transaction should equal the locked payout wallet you entered, character for character. After launch the route cannot edit it; your job is to confirm it was right at launch.
-4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the deduction the page records: a single service charge line for Flash; a privacy charge, a network charge, and, when the route crosses chains, an execution charge for the slower modes.
+4. **Check the amount against the order.** Compare with the output estimate shown on the order page, not with the deposit amount. The difference is the deduction the page records: a single service charge line for Flash; a privacy charge, a network charge, and, when the selected route changes chain or asset route, an execution charge for the slower modes.
 5. **Check the parts.** When the mode pays out in several parts, each part is a separate transfer to the locked payout wallet, and the page does not list a hash per part: it shows the part count and the payout cycle. Open the payout wallet on the explorer and sum the incoming transfers against the output estimate.
 6. **Check the status.** The Payout transaction field appears when the order is completed and a payout hash has been recorded; it carries the hash and, where the network is mapped, an explorer link. A completed order without a recorded hash shows no transaction field. While the payout is still being sent, the status stays Processing and there is no transaction to check yet; confirmations on the payout side are counted on the explorer, not on the page.
 
@@ -64,11 +64,11 @@ An expired window is not repaired manually. The published rules say so: a deposi
 
 The order console is also where a stuck question gets answered without support: the page shows what the watcher saw and what was required. If an expired ticket received a nonzero amount up to one tenth of the expected amount, it is labelled FRAUD and no payout will come. Next steps for those cases are covered in the companion piece on wrong deposits and expired windows. [The service guide](https://xuanxi.app/service) holds the full rule list.
 
-## Where Xuanxi fits
+## Tracking on Xuanxi
 
 Xuanxi keeps the tracking simple on purpose: one order console, one status field per order, and a Payout transaction field that appears with its hash once a payout is recorded. The order ID in, the state out. For a flow with no account, that is the right shape: nothing to log in to, and no public edit path to the locked order.
 
-## The decision rule
+## Saving the ID and verifying the payout
 
 Save the order ID the moment the order appears, verify the payout on the explorer rather than in a screenshot, and read the status literally. The order page is the source of truth from Awaiting Deposit to Completed, and it is available for as long as the order exists.
 
@@ -80,4 +80,4 @@ Save the order ID the moment the order appears, verify the payout on the explore
 
 Chinese edition: [查单与出款核对](zh/usdt-mixer-order-tracking.md)
 
-Reviewed December 30, 2026 by the Xuanxi team.
+Reviewed December 31, 2026 by the Xuanxi team.
